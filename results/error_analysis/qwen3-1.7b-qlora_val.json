@@ -1,0 +1,96 @@
+{
+  "name": "qwen3-1.7b-qlora",
+  "split": "val",
+  "n": 63,
+  "upper_bound_pct": {
+    "company": 100.0,
+    "date": 100.0,
+    "address": 85.7,
+    "total": 100.0
+  },
+  "n_wrong": {
+    "company": 1,
+    "date": 0,
+    "address": 7,
+    "total": 1
+  },
+  "counts": {
+    "company": {
+      "extra_text": 1
+    },
+    "date": {},
+    "address": {
+      "gold_not_in_ocr": 4,
+      "punctuation_only": 2,
+      "truncated": 1
+    },
+    "total": {
+      "wrong_amount_picked": 1
+    }
+  },
+  "failures": [
+    {
+      "id": "X51008114266",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1237-TMN INDAH PERDANA.",
+      "gold": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1237-TMN INDAH PERDANA"
+    },
+    {
+      "id": "X51008142063",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 276 JALAN BANTING 43800 DENGKIL, SELANGOR.",
+      "gold": "LOT 276 JALAN BANTING 43800 DENGKIL, SELANGOR"
+    },
+    {
+      "id": "X51006008086",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "15.98",
+      "gold": "30.10"
+    },
+    {
+      "id": "X51005711456",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO: 1-1&2 GROUND FLOOR, JLN TEMENGGUNG 13/9, 43200 CHERAS SELANGOR.",
+      "gold": "NO: 1-1&2 GROUND FLOOR, JLN TEMENGGUNG 13/9, 43200 CHERAS SELANGOR"
+    },
+    {
+      "id": "X51005745183",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 3, JALAN TAMAN JAS'A 2; SECTION U6, 40150 SHAH ALAM.",
+      "gold": "NO 3, JALAN TAMAN JAS'A 2; . SECTION U6, 40150 SHAH ALAM."
+    },
+    {
+      "id": "X51005605284",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 1&3, JALAN ANGSA DELIMA 12, WANGSA LINK, WANGSA MAJU, 53300 KUALA LUMPUR",
+      "gold": "NO 1&3, JALAN WANGSA DELIMA 12, WANGSA LINK, WANGSA MAJU, 53300 KUALA LUMPUR"
+    },
+    {
+      "id": "X51007843145",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "ESJAY FUEL ENTERPRISE CO.",
+      "gold": "ESJAY FUEL ENTERPRISE"
+    },
+    {
+      "id": "X51008123586",
+      "field": "address",
+      "category": "truncated",
+      "pred": "LOUNGE 2, GROUND FLOOR, OASIS VILLAGE,NO 2, JALAN PJU 1A/7A, OASIS SQUARE,OASIS DAMANSARA.,47301,PETALING JAYA,SELANGOR",
+      "gold": "OASIS VILLAGE LOUNGE 2, GROUND FLOOR, OASIS VILLAGE,NO 2, JALAN PJU 1A/7A, OASIS SQUARE,OASIS DAMANSARA., 47301, PETALING JAYA,SELANGOR"
+    },
+    {
+      "id": "X51006620187",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT NO2, JALAN UTARID U5/13, SEKSYEN U5, 40150 SHAH ALAM, SELANGOR DARUL EHSAN, MALAYSIA",
+      "gold": "LOT NO2, JALAN UTARID U5/13, SEKSYEN U5, 40150 SNAH ALAM, SELANGOR DARUL EHSAN, MALAYSIA"
+    }
+  ]
+}

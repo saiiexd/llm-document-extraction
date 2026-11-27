@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:29,  3.47it/s]Loading weights:   1%|          | 2/311 [00:00<01:50,  2.80it/s]Loading weights:   2%|▏         | 6/311 [00:00<00:30,  9.84it/s]Loading weights:   8%|▊         | 24/311 [00:00<00:06, 46.01it/s]Loading weights:  11%|█         | 34/311 [00:01<00:04, 58.07it/s]Loading weights:  15%|█▍        | 46/311 [00:01<00:03, 73.10it/s]Loading weights:  19%|█▉        | 60/311 [00:01<00:02, 88.02it/s]Loading weights:  23%|██▎       | 72/311 [00:01<00:02, 95.44it/s]Loading weights:  29%|██▊       | 89/311 [00:01<00:01, 115.05it/s]Loading weights:  33%|███▎      | 104/311 [00:01<00:01, 124.68it/s]Loading weights:  39%|███▉      | 122/311 [00:01<00:01, 136.98it/s]Loading weights:  44%|████▍     | 137/311 [00:01<00:01, 127.06it/s]Loading weights:  49%|████▉     | 152/311 [00:01<00:01, 133.06it/s]Loading weights:  54%|█████▍    | 169/311 [00:01<00:01, 138.43it/s]Loading weights:  59%|█████▉    | 184/311 [00:02<00:00, 132.96it/s]Loading weights:  64%|██████▍   | 199/311 [00:02<00:00, 136.11it/s]Loading weights:  69%|██████▉   | 214/311 [00:02<00:00, 134.60it/s]Loading weights:  74%|███████▎  | 229/311 [00:02<00:00, 138.10it/s]Loading weights:  79%|███████▉  | 246/311 [00:02<00:00, 142.28it/s]Loading weights:  84%|████████▍ | 261/311 [00:02<00:00, 139.42it/s]Loading weights:  89%|████████▊ | 276/311 [00:02<00:00, 132.10it/s]Loading weights:  93%|█████████▎| 290/311 [00:02<00:00, 124.95it/s]Loading weights:  97%|█████████▋| 303/311 [00:03<00:00, 114.00it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 101.61it/s]
+10/63  field acc 95.0%  valid JSON 100.0%
+20/63  field acc 95.0%  valid JSON 100.0%
+30/63  field acc 95.8%  valid JSON 100.0%
+40/63  field acc 96.2%  valid JSON 100.0%
+50/63  field acc 96.0%  valid JSON 100.0%
+60/63  field acc 96.2%  valid JSON 100.0%
+63/63  field acc 96.4%  valid JSON 100.0%
+{
+  "name": "qwen3-1.7b-qlora",
+  "split": "val",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": "models/qwen3-1.7b-qlora",
+  "load_4bit": true,
+  "n": 63,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 98.4,
+  "company_sim_mean": 0.999,
+  "date_exact_pct": 100.0,
+  "date_sim_mean": 1.0,
+  "address_exact_pct": 88.9,
+  "address_sim_mean": 0.998,
+  "total_exact_pct": 98.4,
+  "total_sim_mean": 0.987,
+  "field_accuracy_pct": 96.4,
+  "all_fields_exact_pct": 85.7,
+  "latency_s_median": 3.85,
+  "latency_s_mean": 3.83,
+  "peak_vram_mb": 1543,
+  "gpu_mem_clock_mhz_min": 7001
+}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:19, 15.87it/s]Loading weights:  12%|█▏        | 38/311 [00:00<00:01, 196.12it/s]Loading weights:  33%|███▎      | 104/311 [00:00<00:00, 389.11it/s]Loading weights:  51%|█████     | 159/311 [00:00<00:00, 418.87it/s]Loading weights:  65%|██████▍   | 202/311 [00:00<00:00, 254.69it/s]Loading weights:  76%|███████▌  | 235/311 [00:00<00:00, 203.93it/s]Loading weights:  84%|████████▍ | 262/311 [00:01<00:00, 169.44it/s]Loading weights:  91%|█████████▏| 284/311 [00:01<00:00, 155.91it/s]Loading weights:  97%|█████████▋| 303/311 [00:01<00:00, 148.03it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 195.34it/s]

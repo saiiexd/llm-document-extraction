@@ -1,0 +1,23 @@
+{
+  "name": "qwen3-1.7b-qlora",
+  "split": "val",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": "models/qwen3-1.7b-qlora",
+  "load_4bit": true,
+  "n": 63,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 98.4,
+  "company_sim_mean": 0.999,
+  "date_exact_pct": 100.0,
+  "date_sim_mean": 1.0,
+  "address_exact_pct": 88.9,
+  "address_sim_mean": 0.998,
+  "total_exact_pct": 98.4,
+  "total_sim_mean": 0.987,
+  "field_accuracy_pct": 96.4,
+  "all_fields_exact_pct": 85.7,
+  "latency_s_median": 3.85,
+  "latency_s_mean": 3.83,
+  "peak_vram_mb": 1543,
+  "gpu_mem_clock_mhz_min": 7001
+}
