@@ -189,7 +189,9 @@ def build_report(metrics_dir: Path, results_dir: Path) -> str:
           "\"throttled\" means the run was slowed by the GPU power-cap problem (or did not record the clock), "
           "so its latency is not reported.",
           "- Ollama (4-bit GGUF, llama.cpp) and transformers latencies are not like-for-like: "
-          "different runtime and precision, so compare latency only within one runtime.",
+          "different runtime and precision, so compare latency only within one runtime. "
+          "The qwen3:4b test latency was also measured while the machine was swapping heavily (see DECISIONS.md), "
+          "so it overstates what the 4B model needs on an idle machine.",
           "- Peak VRAM n/a for Ollama: it runs in a separate server process that PyTorch cannot measure.", ""]
     if skipped:
         md += ["- Left out (smoke-test or renamed files): " + ", ".join(f"`{s}`" for s in skipped), ""]
