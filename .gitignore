@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+data/raw/*
+data/processed/*
+models/*
+!**/.gitkeep
+!models/MODEL_CARD_TEMPLATE.md

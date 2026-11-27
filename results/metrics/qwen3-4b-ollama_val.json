@@ -1,0 +1,22 @@
+{
+  "name": "qwen3-4b-ollama",
+  "split": "val",
+  "model": "qwen3:4b-instruct",
+  "adapter": null,
+  "load_4bit": false,
+  "n": 63,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 69.8,
+  "company_sim_mean": 0.882,
+  "date_exact_pct": 100.0,
+  "date_sim_mean": 1.0,
+  "address_exact_pct": 61.9,
+  "address_sim_mean": 0.963,
+  "total_exact_pct": 96.8,
+  "total_sim_mean": 0.98,
+  "field_accuracy_pct": 82.1,
+  "all_fields_exact_pct": 46.0,
+  "latency_s_median": 15.12,
+  "latency_s_mean": 15.52,
+  "peak_vram_mb": null
+}

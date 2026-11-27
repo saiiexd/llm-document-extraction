@@ -1,0 +1,74 @@
+{
+  "labels": {
+    "repo": "jsdnrs/ICDAR2019-SROIE",
+    "revision": "bffe40c26759f3376ec2b3ae9031dbba54cd587c"
+  },
+  "ocr_text": {
+    "repo": "ryanznie/SROIE_2019_with_labels",
+    "revision": "025f55e2fecc53f0c937cd06272c36f990816c89"
+  },
+  "tokenizer": "Qwen/Qwen3-1.7B",
+  "seed": 42,
+  "splits": {
+    "train": {
+      "n": 563,
+      "tokens_text_plus_target": {
+        "mean": 470,
+        "p95": 645,
+        "max": 965
+      },
+      "label_found_in_text_pct": {
+        "company": 97.3,
+        "date": 99.3,
+        "address": 85.8,
+        "total": 99.6
+      },
+      "empty_label_pct": {
+        "company": 0.0,
+        "date": 0.0,
+        "address": 0.2,
+        "total": 0.2
+      }
+    },
+    "val": {
+      "n": 63,
+      "tokens_text_plus_target": {
+        "mean": 474,
+        "p95": 659,
+        "max": 836
+      },
+      "label_found_in_text_pct": {
+        "company": 100.0,
+        "date": 100.0,
+        "address": 85.7,
+        "total": 100.0
+      },
+      "empty_label_pct": {
+        "company": 0.0,
+        "date": 0.0,
+        "address": 0.0,
+        "total": 0.0
+      }
+    },
+    "test": {
+      "n": 347,
+      "tokens_text_plus_target": {
+        "mean": 465,
+        "p95": 651,
+        "max": 956
+      },
+      "label_found_in_text_pct": {
+        "company": 98.0,
+        "date": 98.8,
+        "address": 86.7,
+        "total": 100.0
+      },
+      "empty_label_pct": {
+        "company": 0.0,
+        "date": 0.0,
+        "address": 0.0,
+        "total": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+[project]
+name = "llm-document-extraction"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "accelerate>=1.16.0",
+    "bitsandbytes>=0.50.2",
+    "datasets>=5.2.0",
+    "fastapi>=0.165.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "peft>=0.22.0",
+    "torch>=2.15.0",
+    "transformers>=5.24.1",
+    "uvicorn>=0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

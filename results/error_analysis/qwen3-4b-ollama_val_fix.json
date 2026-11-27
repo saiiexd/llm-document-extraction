@@ -1,0 +1,41 @@
+{
+  "name": "qwen3-4b-ollama",
+  "split": "val",
+  "fix": "strip trailing company registration number, e.g. ' (519537-X)'",
+  "note": "Rule chosen after reading the base models' val failures and justified by the train labels (no registration numbers). Because val was looked at, the val gain is optimistic. Test gets the fix only if it helped this model on val.",
+  "train_convention": {
+    "train_receipts": 563,
+    "train_labels_with_reg_number": 0,
+    "train_ocr_texts_with_reg_number": 317
+  },
+  "n": 63,
+  "fields": {
+    "company": {
+      "before_exact_pct": 69.8,
+      "after_exact_pct": 84.1,
+      "fixed": 9,
+      "broken": 0
+    },
+    "date": {
+      "before_exact_pct": 100.0,
+      "after_exact_pct": 100.0,
+      "fixed": 0,
+      "broken": 0
+    },
+    "address": {
+      "before_exact_pct": 61.9,
+      "after_exact_pct": 61.9,
+      "fixed": 0,
+      "broken": 0
+    },
+    "total": {
+      "before_exact_pct": 96.8,
+      "after_exact_pct": 96.8,
+      "fixed": 0,
+      "broken": 0
+    }
+  },
+  "net_fields_gained": 9,
+  "helps": true,
+  "before_matches_metrics_file": true
+}

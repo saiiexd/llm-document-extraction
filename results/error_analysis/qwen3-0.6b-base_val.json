@@ -1,0 +1,658 @@
+{
+  "name": "qwen3-0.6b-base",
+  "split": "val",
+  "n": 63,
+  "upper_bound_pct": {
+    "company": 100.0,
+    "date": 100.0,
+    "address": 85.7,
+    "total": 100.0
+  },
+  "n_wrong": {
+    "company": 25,
+    "date": 5,
+    "address": 47,
+    "total": 11
+  },
+  "counts": {
+    "company": {
+      "extra_text": 18,
+      "other": 5,
+      "truncated": 2
+    },
+    "date": {
+      "wrong_date": 3,
+      "extra_text": 2
+    },
+    "address": {
+      "punctuation_only": 21,
+      "gold_not_in_ocr": 9,
+      "partial_overlap": 6,
+      "truncated": 5,
+      "other": 4,
+      "extra_text": 2
+    },
+    "total": {
+      "wrong_amount_picked": 10,
+      "amount_not_in_ocr": 1
+    }
+  },
+  "failures": [
+    {
+      "id": "X51006388065",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "99 SPEED MART S/B (519537-X)",
+      "gold": "99 SPEED MART S/B"
+    },
+    {
+      "id": "X51006388065",
+      "field": "address",
+      "category": "partial_overlap",
+      "pred": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY, 41150 KLANG, SELANGOR",
+      "gold": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1032-SUBANG PERDANA"
+    },
+    {
+      "id": "X51006441474",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "TF VALUE-MART SDN BHD (482123-U)",
+      "gold": "TF VALUE-MART SDN BHD"
+    },
+    {
+      "id": "X51006441474",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "JALAN TRAS BATU 1, 28700 BENTONG, PAHANG DARUL MAKMUR.",
+      "gold": "JALAN TRAS BATU 1 28700 BENTONG PAHANG DARUL MAKMUR."
+    },
+    {
+      "id": "X51005453802",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.32 & 33, JALAN SR 1/9, SEKSYEN 9, TAMAN SERDANG RAYA.",
+      "gold": "NO.32 & 33, JALAN SR 1/9, SEKSYEN 9, TAMAN SERDANG RAYA, 43300 SERI KEMBANGAN, SELANGOR DARUL EHSAN"
+    },
+    {
+      "id": "X51008114266",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "99 SPEED MART S/B (519537-X)",
+      "gold": "99 SPEED MART S/B"
+    },
+    {
+      "id": "X51008114266",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOP P.T. 2811, JALAN ANGSA, TAMAN BERKELEY, KLANG, SELANGOR",
+      "gold": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1237-TMN INDAH PERDANA"
+    },
+    {
+      "id": "X51005268262",
+      "field": "address",
+      "category": "partial_overlap",
+      "pred": "NO.113G & 115G, JALAN SETIA GEMBILANG, U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELLANGOR",
+      "gold": "NO.113G & 115G, JALAN SETIA GEMBILANG U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR."
+    },
+    {
+      "id": "X51008142063",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 276 JALAN BANTING, 43800 DENGKIL, SELANGOR.",
+      "gold": "LOT 276 JALAN BANTING 43800 DENGKIL, SELANGOR"
+    },
+    {
+      "id": "X51005685357",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "FARMASI MALURI S/B (587969-U)",
+      "gold": "FARMASI MALURI S/B"
+    },
+    {
+      "id": "X51005685357",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "100.00",
+      "gold": "79.35"
+    },
+    {
+      "id": "X51006556650",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "GARDENIA BAKERIES (KL) SDN BHD (139386 X)",
+      "gold": "GARDENIA BAKERIES (KL) SDN BHD"
+    },
+    {
+      "id": "X51006556650",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR",
+      "gold": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR."
+    },
+    {
+      "id": "X51006008086",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO 8, JALAN 7/118B, DESA TUN RAZAK, 56000 KUALA LUMPUR, MALAYSIA",
+      "gold": "NO 8, JALAN 7/118B, DESA TUN RAZAK 56000 KUALA LUMPUR, MALAYSIA"
+    },
+    {
+      "id": "X51006008086",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "10.00",
+      "gold": "30.10"
+    },
+    {
+      "id": "X51007339135",
+      "field": "date",
+      "category": "wrong_date",
+      "pred": "40170 SETIA ALAM",
+      "gold": "06/11/2017"
+    },
+    {
+      "id": "X51007339135",
+      "field": "address",
+      "category": "truncated",
+      "pred": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X",
+      "gold": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X 40170 SETIA ALAM"
+    },
+    {
+      "id": "X51007339135",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "10.00",
+      "gold": "8.70"
+    },
+    {
+      "id": "X51006389865",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "59.31",
+      "gold": "62.80"
+    },
+    {
+      "id": "X51005711456",
+      "field": "company",
+      "category": "other",
+      "pred": "SUSHI MENTAI - NAHKOTA CHERAS",
+      "gold": "MIZU MENTAI SDN. BHD."
+    },
+    {
+      "id": "X51005711456",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO: 1-1&2 GROUND FLOOR, JLN TEMENGGUNG 13/9, 43200 CHERAS SELANGOR.",
+      "gold": "NO: 1-1&2 GROUND FLOOR, JLN TEMENGGUNG 13/9, 43200 CHERAS SELANGOR"
+    },
+    {
+      "id": "X51005444045",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "99 SPEED MART S/B (519537-X)",
+      "gold": "99 SPEED MART S/B"
+    },
+    {
+      "id": "X51005444045",
+      "field": "address",
+      "category": "other",
+      "pred": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY, KLANG, SELANGOR",
+      "gold": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1245-DESA SRI HARTAMAS"
+    },
+    {
+      "id": "X51008145504",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "150.00",
+      "gold": "136.00"
+    },
+    {
+      "id": "X51005568913",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "IKEA CHERAS NO 2A JALAN COCHRANE TAMAN MALURI 55100 KUALA LUMPUR",
+      "gold": "NO 2A JALAN COCHRANE TAMAN MALURI 55100 KUALA LUMPUR"
+    },
+    {
+      "id": "X51006414719",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "AEON CO. (M) BHD (126926-H)",
+      "gold": "AEON CO. (M) BHD"
+    },
+    {
+      "id": "X51006414719",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "3RD FLR, AEON TAMAN MALURI SC, JLN JEJAKA, TAMAN MALURI, CHERAS, 55100 KUALA LUMPUR",
+      "gold": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR"
+    },
+    {
+      "id": "X51005677334",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 290, JALAN AIR PANAS. SETAPAK, 53200, KUALA LUMPUR.",
+      "gold": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR."
+    },
+    {
+      "id": "X51005677334",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "78.00",
+      "gold": "82.68"
+    },
+    {
+      "id": "X51005745183",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 3, JALAN TAMAN JAS'A 2; SECTION U6, 40150 SHAH ALAM.",
+      "gold": "NO 3, JALAN TAMAN JAS'A 2; . SECTION U6, 40150 SHAH ALAM."
+    },
+    {
+      "id": "X51005676544",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR",
+      "gold": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR."
+    },
+    {
+      "id": "X51006619550",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "HAI-O RAYA BHD (169199-V)",
+      "gold": "HAI-O RAYA BHD"
+    },
+    {
+      "id": "X51006619550",
+      "field": "address",
+      "category": "other",
+      "pred": "KEPONG OUTLET, TEL / FAX : 03-62636977, GST ID NO: 001600892928, HQ ADD: LOT 11995, BATU 2, JALAN KAPAR, 41400 KLANG, SELANGOR",
+      "gold": "LOT 11995, BATU 2, JALAN KAPAR 41400 KLANG, SELANGOR"
+    },
+    {
+      "id": "X51007225417",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO: G3, BLK G, JLN PJU 1A/3, ARA DAMANSARA, 47301, PETALING JAYA, SELANGOR DARUL EHSAN.",
+      "gold": "NO: G3, BLK G, JLN PJU 1A/3, ARA DAMANSARA, 47301 PETALING JAYA, SELANGOR DARUL EHSAN."
+    },
+    {
+      "id": "X51007339648",
+      "field": "company",
+      "category": "truncated",
+      "pred": "AIK HUAT HARDWARE",
+      "gold": "AIK HUAT HARDWARE ENTERPRISE (SETIA ALAM) SDN BHD"
+    },
+    {
+      "id": "X51007339648",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO. 17-G, JALAN SETIA INDAH, (X) U13/X, SETIA ALAM, SEKSYEN U13, 40170 SHAH ALAM",
+      "gold": "NO. 17-G, JALAN SETIA INDAH (X) U13/X, SETIA ALAM, SEKSYEN U13, 40170 SHAH ALAM,"
+    },
+    {
+      "id": "X51006335552",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "YONG SOON FATT S/B (81497-P)",
+      "gold": "YONG SOON FATT S/B"
+    },
+    {
+      "id": "X51006335552",
+      "field": "date",
+      "category": "extra_text",
+      "pred": "6/2/2017 12:42 PM",
+      "gold": "6/2/2017"
+    },
+    {
+      "id": "X51006335552",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 1504, BATU 8 1/2, JALAN KLANG LAMA, 46000 PETALING JAYA, SELANGOR",
+      "gold": "LOT 1504, BATU 8 1/2, JALAN KLANG LAMA, 46000 PETALING JAYA, SELANGOR."
+    },
+    {
+      "id": "X51006335552",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "760.00",
+      "gold": "758.70"
+    },
+    {
+      "id": "X51007339658",
+      "field": "company",
+      "category": "truncated",
+      "pred": "AIK HUAT HARDWARE",
+      "gold": "AIK HUAT HARDWARE ENTERPRISE (SETIA ALAM) SDN BHD"
+    },
+    {
+      "id": "X51007339658",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO. 17-G, JALAN SETIA INDAH, (X) U13/X, SETIA ALAM, SEKSYEN U13, 40170 SHAH ALAM",
+      "gold": "NO. 17-G, JALAN SETIA INDAH (X) U13/X, SETIA ALAM, SEKSYEN U13, 40170 SHAH ALAM,"
+    },
+    {
+      "id": "X51005605284",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 1&3, JALAN ANGSA DELIMA 12, WANGSA LINK, WANGSA MAJU, 53300 KUALA LUMPUR",
+      "gold": "NO 1&3, JALAN WANGSA DELIMA 12, WANGSA LINK, WANGSA MAJU, 53300 KUALA LUMPUR"
+    },
+    {
+      "id": "X51005605284",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "85.00",
+      "gold": "83.00"
+    },
+    {
+      "id": "X51005676540",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR",
+      "gold": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR."
+    },
+    {
+      "id": "X51006556818",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "GARDENIA BAKERIES (KL) SDN BHD (139386 X)",
+      "gold": "GARDENIA BAKERIES (KL) SDN BHD"
+    },
+    {
+      "id": "X51006556818",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR",
+      "gold": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR."
+    },
+    {
+      "id": "X51006619496",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "99 SPEED MART S/B (519537-X)",
+      "gold": "99 SPEED MART S/B"
+    },
+    {
+      "id": "X51006619496",
+      "field": "date",
+      "category": "wrong_date",
+      "pred": "57:49PM",
+      "gold": "14-12-16"
+    },
+    {
+      "id": "X51006619496",
+      "field": "address",
+      "category": "partial_overlap",
+      "pred": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY, 41150 KLANG, SELANGOR",
+      "gold": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1320-TMN BATU"
+    },
+    {
+      "id": "X51006557161",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "GARDENIA BAKERIES (KL) SDN BHD (139386 X)",
+      "gold": "GARDENIA BAKERIES (KL) SDN BHD"
+    },
+    {
+      "id": "X51006557161",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR",
+      "gold": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR."
+    },
+    {
+      "id": "X51006733494",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "3, JALAN PERDANA 5, TAMAN INDAH PERDANA, KEPONG, 52100 KL",
+      "gold": "3, JALAN PERDANA 5, TAMAN INDAH PERDANA, KEPONG, 52100 KL."
+    },
+    {
+      "id": "X51006733494",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "31.98",
+      "gold": "RM33.90"
+    },
+    {
+      "id": "X51006388082",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "BROADVIEW MARKETING SDN BHD(728384-M)",
+      "gold": "BROADVIEW MARKETING SDN BHD"
+    },
+    {
+      "id": "X51006388082",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO. 9-G, JALAN DINAR D U3/D, TAMAN SUBANG PERDANA, SEK,U3, 40150 SHAH ALAM, SELANGOR D.E.",
+      "gold": "NO. 9-G, JALAN DINAR D U3/D TAMAN SUBANG PERDANA, SEK,U3, 40150 SHAH ALAM,SELANGOR D.E."
+    },
+    {
+      "id": "X51005447852",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "99 SPEED MART S/B (519537-X)",
+      "gold": "99 SPEED MART S/B"
+    },
+    {
+      "id": "X51005447852",
+      "field": "address",
+      "category": "other",
+      "pred": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY, KLANG, SELANGOR",
+      "gold": "LOT P.T. 2811, JALAN ANGSA, TAMAN BERKELEY 41150 KLANG, SELANGOR 1249-TMN PANDAN CAHAYA"
+    },
+    {
+      "id": "X51007843145",
+      "field": "company",
+      "category": "other",
+      "pred": "BHPETROL PERMAS JAYA 2",
+      "gold": "ESJAY FUEL ENTERPRISE"
+    },
+    {
+      "id": "X51007843145",
+      "field": "address",
+      "category": "other",
+      "pred": "JALAN PERMAS 10/10, MASAI, JOHOR",
+      "gold": "LOT PTD 101051 JALAN PERMAS 10/10 81750 MASAI, JOHOR"
+    },
+    {
+      "id": "X51007843145",
+      "field": "total",
+      "category": "amount_not_in_ocr",
+      "pred": "RM 9.00",
+      "gold": "50.00"
+    },
+    {
+      "id": "X51006556828",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "GARDENIA BAKERIES (KL) SDN BHD (139386 X)",
+      "gold": "GARDENIA BAKERIES (KL) SDN BHD"
+    },
+    {
+      "id": "X51006556828",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR",
+      "gold": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR."
+    },
+    {
+      "id": "X51007846307",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "12 JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR",
+      "gold": "12, JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR"
+    },
+    {
+      "id": "X51005301659",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO.113G & 115G, JALAN SETIA GEMBILANG, U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR.",
+      "gold": "NO.113G & 115G, JALAN SETIA GEMBILANG U13/BG BANDAR SETIA ALAM, 40170 BANDAR SETIA ALAM, SELANGOR."
+    },
+    {
+      "id": "X51007846395",
+      "field": "date",
+      "category": "wrong_date",
+      "pred": "22:43:04",
+      "gold": "24/06/2018"
+    },
+    {
+      "id": "X51007846395",
+      "field": "address",
+      "category": "truncated",
+      "pred": "NO.3, JALAN SS21/39,47400 PETALING JAYA",
+      "gold": "LEVEL 6, BANGUNAN TH, DAMANSARA UPTOWN3 NO.3, JALAN SS21/39, 47400 PETALING JAYA SELANGOR"
+    },
+    {
+      "id": "X51008123586",
+      "field": "company",
+      "category": "other",
+      "pred": "MYNEWSCARELINE : 1800 88 1231",
+      "gold": "MYNEWS RETAIL SB"
+    },
+    {
+      "id": "X51008123586",
+      "field": "date",
+      "category": "extra_text",
+      "pred": "29/06/2018 8:26:57 AM",
+      "gold": "29/06/2018"
+    },
+    {
+      "id": "X51008123586",
+      "field": "address",
+      "category": "truncated",
+      "pred": "LOUNGE 2, GROUND FLOOR, OASIS VILLAGE,NO 2, JALAN PJU 1A/7A, OASIS SQUARE,OASIS DAMANSARA.",
+      "gold": "OASIS VILLAGE LOUNGE 2, GROUND FLOOR, OASIS VILLAGE,NO 2, JALAN PJU 1A/7A, OASIS SQUARE,OASIS DAMANSARA., 47301, PETALING JAYA,SELANGOR"
+    },
+    {
+      "id": "X51006414394",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO. 8, JALAN PERMAS 10/7, PERMAS JAYA,81750 JOHOR BAHRU",
+      "gold": "NO.8,JALAN PERMAS 10/7, PERMAS JAYA, 81750 JOHOR BAHRU."
+    },
+    {
+      "id": "X51006466062",
+      "field": "company",
+      "category": "other",
+      "pred": "WESTERN EASTERN EASTERN",
+      "gold": "WESTERN EASTERN ST TIONERY SDN. BHD"
+    },
+    {
+      "id": "X51007339131",
+      "field": "company",
+      "category": "other",
+      "pred": "SANYU SUPPLY SDN BHD (1135772-K)",
+      "gold": "SANYU STATIONERY SHOP"
+    },
+    {
+      "id": "X51007339131",
+      "field": "address",
+      "category": "partial_overlap",
+      "pred": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X SETIA ALAM",
+      "gold": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X 40170 SETIA ALAM"
+    },
+    {
+      "id": "X51007339156",
+      "field": "address",
+      "category": "partial_overlap",
+      "pred": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X SETIA ALAM",
+      "gold": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X 40170 SETIA ALAM"
+    },
+    {
+      "id": "X51005719902",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "KING'S CONFECTIONERY S/B 273500-U (KSB)",
+      "gold": "KING'S CONFECTIONERY S/B"
+    },
+    {
+      "id": "X51005719902",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO.41, JALAN SERI BINTANG 2, TAMAN SRI BINTANG, 52100 KUALA LUMPUR.",
+      "gold": "NO.41, JALAN SERI BINTANG 2 TAMAN SRI BINTANG, 52100 KUALA LUMPUR."
+    },
+    {
+      "id": "X51006414703",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "AEON CO. (M) BHD (126926-H)",
+      "gold": "AEON CO. (M) BHD"
+    },
+    {
+      "id": "X51006414703",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "3RD FLR, AEON TAMAN MALURI SC, JLN JEJAKA, TAMAN MALURI, CHERAS, 55100 KUALA LUMPUR",
+      "gold": "3RD FLR, AEON TAMAN MALURI SC JLN JEJAKA, TAMAN MALURI CHERAS, 55100 KUALA LUMPUR"
+    },
+    {
+      "id": "X51007339118",
+      "field": "address",
+      "category": "truncated",
+      "pred": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X",
+      "gold": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X 40170 SETIA ALAM"
+    },
+    {
+      "id": "X51006867436",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "BANDAR BARU RAWANG NO 15 JALAN BANDAR RAWANG 10 BANDAR BARU RAWANG",
+      "gold": "NO 15 JALAN BANDAR RAWANG 10 BANDAR BARU RAWANG"
+    },
+    {
+      "id": "X51006620187",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "ANEKA INTERTRADE MARKETING SDN BHD (524463-X)",
+      "gold": "ANEKA INTERTRADE MARKETING SDN BHD"
+    },
+    {
+      "id": "X51006620187",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT NO2, JALAN UTARID U5/13, SEKSYEN U5, 40150 SHAH ALAM, SELANGOR DARUL EHSAN, MALAYSIA",
+      "gold": "LOT NO2, JALAN UTARID U5/13, SEKSYEN U5, 40150 SNAH ALAM, SELANGOR DARUL EHSAN, MALAYSIA"
+    },
+    {
+      "id": "X51007339139",
+      "field": "address",
+      "category": "truncated",
+      "pred": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X",
+      "gold": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X 40170 SETIA ALAM"
+    },
+    {
+      "id": "X51008123450",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "CAR PARK OFFICE, BASEMANT 1, LABUHRAYA SPRINT, PJU6A, 47400 PETALING JAYA, SELANGOR",
+      "gold": "CAR PARK OFFICE, BASEMENT 1, LABUHRAYA SPRINT, PJU6A, 47400 PETALING JAYA, SELANGOR"
+    },
+    {
+      "id": "X51008123450",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "2.00",
+      "gold": "1.50"
+    },
+    {
+      "id": "X51005605334",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO 8, JALAN 7/118B, DESA TUN RAZAK, 56000 KUALA LUMPUR, MALAYSIA",
+      "gold": "NO 8, JALAN 7/118B, DESA TUN RAZAK 56000 KUALA LUMPUR, MALAYSIA"
+    },
+    {
+      "id": "X51007339152",
+      "field": "address",
+      "category": "partial_overlap",
+      "pred": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X SETIA ALAM",
+      "gold": "NO. 31G&33G, JALAN SETIA INDAH X ,U13/X 40170 SETIA ALAM"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:17,  4.03it/s]Loading weights:   1%|          | 2/311 [00:00<01:16,  4.05it/s]Loading weights:  16%|█▌        | 50/311 [00:00<00:02, 124.72it/s]Loading weights:  32%|███▏      | 100/311 [00:00<00:00, 220.55it/s]Loading weights:  48%|████▊     | 149/311 [00:00<00:00, 292.72it/s]Loading weights:  64%|██████▍   | 200/311 [00:00<00:00, 351.34it/s]Loading weights:  81%|████████  | 252/311 [00:01<00:00, 398.50it/s]Loading weights:  96%|█████████▋| 300/311 [00:01<00:00, 417.18it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 278.64it/s]
+10/63  field acc 72.5%  valid JSON 100.0%
+20/63  field acc 68.8%  valid JSON 100.0%
+30/63  field acc 70.0%  valid JSON 100.0%
+40/63  field acc 63.8%  valid JSON 100.0%
+50/63  field acc 64.5%  valid JSON 100.0%
+60/63  field acc 65.0%  valid JSON 100.0%
+63/63  field acc 65.1%  valid JSON 100.0%
+{
+  "name": "qwen3-0.6b-base",
+  "split": "val",
+  "model": "Qwen/Qwen3-0.6B",
+  "adapter": null,
+  "load_4bit": false,
+  "n": 63,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 60.3,
+  "company_sim_mean": 0.881,
+  "date_exact_pct": 92.1,
+  "date_sim_mean": 0.952,
+  "address_exact_pct": 25.4,
+  "address_sim_mean": 0.942,
+  "total_exact_pct": 82.5,
+  "total_sim_mean": 0.904,
+  "field_accuracy_pct": 65.1,
+  "all_fields_exact_pct": 19.0,
+  "latency_s_median": 9.35,
+  "latency_s_mean": 9.46,
+  "peak_vram_mb": 1265
+}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<01:45,  2.93it/s]Loading weights:   1%|          | 2/311 [00:00<02:20,  2.19it/s]Loading weights:   5%|▌         | 16/311 [00:01<00:13, 22.64it/s]Loading weights:  10%|█         | 32/311 [00:01<00:06, 46.24it/s]Loading weights:  14%|█▍        | 45/311 [00:01<00:04, 62.33it/s]Loading weights:  19%|█▉        | 59/311 [00:01<00:03, 78.50it/s]Loading weights:  23%|██▎       | 72/311 [00:01<00:02, 89.49it/s]Loading weights:  28%|██▊       | 88/311 [00:01<00:02, 106.24it/s]Loading weights:  33%|███▎      | 104/311 [00:01<00:01, 116.41it/s]Loading weights:  38%|███▊      | 118/311 [00:01<00:01, 116.05it/s]Loading weights:  43%|████▎     | 133/311 [00:01<00:01, 117.46it/s]Loading weights:  48%|████▊     | 148/311 [00:02<00:01, 115.86it/s]Loading weights:  53%|█████▎    | 166/311 [00:02<00:01, 121.85it/s]Loading weights:  59%|█████▊    | 182/311 [00:02<00:01, 127.79it/s]Loading weights:  64%|██████▎   | 198/311 [00:02<00:00, 132.17it/s]Loading weights:  69%|██████▉   | 214/311 [00:02<00:00, 135.81it/s]Loading weights:  73%|███████▎  | 228/311 [00:02<00:00, 136.57it/s]Loading weights:  78%|███████▊  | 242/311 [00:02<00:00, 129.63it/s]Loading weights:  83%|████████▎ | 259/311 [00:02<00:00, 136.24it/s]Loading weights:  89%|████████▊ | 276/311 [00:02<00:00, 139.58it/s]Loading weights:  94%|█████████▎| 291/311 [00:03<00:00, 129.60it/s]Loading weights: 100%|██████████| 311/311 [00:03<00:00, 98.20it/s] 
+10/63  field acc 77.5%  valid JSON 100.0%
+20/63  field acc 76.2%  valid JSON 100.0%
+30/63  field acc 75.8%  valid JSON 100.0%
+40/63  field acc 71.9%  valid JSON 100.0%
+50/63  field acc 74.0%  valid JSON 100.0%
+60/63  field acc 72.9%  valid JSON 100.0%
+63/63  field acc 72.2%  valid JSON 100.0%
+{
+  "name": "qwen3-1.7b-base",
+  "split": "val",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": null,
+  "load_4bit": false,
+  "n": 63,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 66.7,
+  "company_sim_mean": 0.901,
+  "date_exact_pct": 100.0,
+  "date_sim_mean": 1.0,
+  "address_exact_pct": 41.3,
+  "address_sim_mean": 0.89,
+  "total_exact_pct": 81.0,
+  "total_sim_mean": 0.909,
+  "field_accuracy_pct": 72.2,
+  "all_fields_exact_pct": 25.4,
+  "latency_s_median": 20.11,
+  "latency_s_mean": 20.49,
+  "peak_vram_mb": 3430
+}
+10/63  field acc 90.0%  valid JSON 100.0%
+20/63  field acc 90.0%  valid JSON 100.0%
+30/63  field acc 86.7%  valid JSON 100.0%
+40/63  field acc 83.1%  valid JSON 100.0%
+50/63  field acc 82.0%  valid JSON 100.0%
+60/63  field acc 82.5%  valid JSON 100.0%
+63/63  field acc 82.1%  valid JSON 100.0%
+{
+  "name": "qwen3-4b-ollama",
+  "split": "val",
+  "model": "qwen3:4b-instruct",
+  "adapter": null,
+  "load_4bit": false,
+  "n": 63,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 69.8,
+  "company_sim_mean": 0.882,
+  "date_exact_pct": 100.0,
+  "date_sim_mean": 1.0,
+  "address_exact_pct": 61.9,
+  "address_sim_mean": 0.963,
+  "total_exact_pct": 96.8,
+  "total_sim_mean": 0.98,
+  "field_accuracy_pct": 82.1,
+  "all_fields_exact_pct": 46.0,
+  "latency_s_median": 15.12,
+  "latency_s_mean": 15.52,
+  "peak_vram_mb": null
+}
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h
