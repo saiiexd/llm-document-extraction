@@ -1,0 +1,23 @@
+{
+  "name": "qwen3-1.7b-base",
+  "split": "test",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": null,
+  "load_4bit": false,
+  "n": 347,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 73.2,
+  "company_sim_mean": 0.899,
+  "date_exact_pct": 97.4,
+  "date_sim_mean": 0.991,
+  "address_exact_pct": 47.3,
+  "address_sim_mean": 0.888,
+  "total_exact_pct": 82.1,
+  "total_sim_mean": 0.912,
+  "field_accuracy_pct": 75.0,
+  "all_fields_exact_pct": 29.4,
+  "latency_s_median": 3.49,
+  "latency_s_mean": 3.42,
+  "peak_vram_mb": 3449,
+  "gpu_mem_clock_mhz_min": 7001
+}

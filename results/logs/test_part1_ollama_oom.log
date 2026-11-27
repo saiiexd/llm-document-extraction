@@ -1,0 +1,176 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   1%|          | 2/311 [00:00<00:17, 18.10it/s]Loading weights:  15%|█▍        | 46/311 [00:00<00:01, 255.61it/s]Loading weights:  39%|███▊      | 120/311 [00:00<00:00, 469.18it/s]Loading weights:  62%|██████▏   | 193/311 [00:00<00:00, 566.28it/s]Loading weights:  86%|████████▌ | 268/311 [00:00<00:00, 626.84it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 540.88it/s]
+10/347  field acc 90.0%  valid JSON 100.0%
+20/347  field acc 90.0%  valid JSON 100.0%
+30/347  field acc 88.3%  valid JSON 100.0%
+40/347  field acc 88.8%  valid JSON 100.0%
+50/347  field acc 89.5%  valid JSON 100.0%
+60/347  field acc 88.8%  valid JSON 100.0%
+70/347  field acc 89.6%  valid JSON 100.0%
+80/347  field acc 90.6%  valid JSON 100.0%
+90/347  field acc 91.4%  valid JSON 100.0%
+100/347  field acc 91.5%  valid JSON 100.0%
+110/347  field acc 91.6%  valid JSON 100.0%
+120/347  field acc 91.1%  valid JSON 100.0%
+130/347  field acc 91.3%  valid JSON 100.0%
+140/347  field acc 91.4%  valid JSON 100.0%
+150/347  field acc 91.8%  valid JSON 100.0%
+160/347  field acc 91.9%  valid JSON 100.0%
+170/347  field acc 92.2%  valid JSON 100.0%
+180/347  field acc 92.5%  valid JSON 100.0%
+190/347  field acc 92.1%  valid JSON 100.0%
+200/347  field acc 92.4%  valid JSON 100.0%
+210/347  field acc 92.6%  valid JSON 100.0%
+220/347  field acc 93.0%  valid JSON 100.0%
+230/347  field acc 93.3%  valid JSON 100.0%
+240/347  field acc 93.2%  valid JSON 100.0%
+250/347  field acc 93.2%  valid JSON 100.0%
+260/347  field acc 93.1%  valid JSON 100.0%
+270/347  field acc 93.0%  valid JSON 100.0%
+280/347  field acc 93.1%  valid JSON 100.0%
+290/347  field acc 93.4%  valid JSON 100.0%
+300/347  field acc 93.6%  valid JSON 100.0%
+310/347  field acc 93.5%  valid JSON 100.0%
+320/347  field acc 93.4%  valid JSON 100.0%
+330/347  field acc 93.5%  valid JSON 100.0%
+340/347  field acc 93.5%  valid JSON 100.0%
+347/347  field acc 93.4%  valid JSON 100.0%
+{
+  "name": "qwen3-1.7b-qlora",
+  "split": "test",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": "models/qwen3-1.7b-qlora",
+  "load_4bit": true,
+  "n": 347,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 94.8,
+  "company_sim_mean": 0.986,
+  "date_exact_pct": 98.6,
+  "date_sim_mean": 0.997,
+  "address_exact_pct": 83.3,
+  "address_sim_mean": 0.991,
+  "total_exact_pct": 97.1,
+  "total_sim_mean": 0.987,
+  "field_accuracy_pct": 93.4,
+  "all_fields_exact_pct": 76.4,
+  "latency_s_median": 3.61,
+  "latency_s_mean": 3.63,
+  "peak_vram_mb": 1566,
+  "gpu_mem_clock_mhz_min": 7001
+}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:   0%|          | 1/311 [00:00<04:06,  1.26it/s]Loading weights:   5%|▌         | 17/311 [00:00<00:11, 25.10it/s]Loading weights:  10%|█         | 32/311 [00:01<00:06, 45.79it/s]Loading weights:  16%|█▌        | 49/311 [00:01<00:03, 66.83it/s]Loading weights:  21%|██        | 65/311 [00:01<00:02, 85.24it/s]Loading weights:  28%|██▊       | 88/311 [00:01<00:01, 116.78it/s]Loading weights:  34%|███▍      | 105/311 [00:01<00:01, 125.17it/s]Loading weights:  39%|███▉      | 122/311 [00:01<00:01, 128.98it/s]Loading weights:  44%|████▍     | 138/311 [00:01<00:01, 133.31it/s]Loading weights:  50%|█████     | 156/311 [00:01<00:01, 138.17it/s]Loading weights:  56%|█████▌    | 174/311 [00:01<00:00, 139.83it/s]Loading weights:  62%|██████▏   | 192/311 [00:02<00:00, 141.17it/s]Loading weights:  68%|██████▊   | 211/311 [00:02<00:00, 152.61it/s]Loading weights:  73%|███████▎  | 227/311 [00:02<00:00, 154.07it/s]Loading weights:  78%|███████▊  | 243/311 [00:02<00:00, 150.37it/s]Loading weights:  83%|████████▎ | 259/311 [00:02<00:00, 152.22it/s]Loading weights:  90%|████████▉ | 279/311 [00:02<00:00, 148.82it/s]Loading weights:  96%|█████████▌| 298/311 [00:02<00:00, 154.48it/s]Loading weights: 100%|██████████| 311/311 [00:02<00:00, 110.85it/s]
+10/347  field acc 85.0%  valid JSON 100.0%
+20/347  field acc 80.0%  valid JSON 100.0%
+30/347  field acc 77.5%  valid JSON 100.0%
+40/347  field acc 71.2%  valid JSON 100.0%
+50/347  field acc 73.5%  valid JSON 100.0%
+60/347  field acc 71.3%  valid JSON 100.0%
+70/347  field acc 72.2%  valid JSON 100.0%
+80/347  field acc 72.2%  valid JSON 100.0%
+90/347  field acc 73.3%  valid JSON 100.0%
+100/347  field acc 73.5%  valid JSON 100.0%
+110/347  field acc 74.1%  valid JSON 100.0%
+120/347  field acc 73.2%  valid JSON 100.0%
+130/347  field acc 73.7%  valid JSON 100.0%
+140/347  field acc 74.3%  valid JSON 100.0%
+150/347  field acc 74.5%  valid JSON 100.0%
+160/347  field acc 75.3%  valid JSON 100.0%
+170/347  field acc 75.7%  valid JSON 100.0%
+180/347  field acc 75.6%  valid JSON 100.0%
+190/347  field acc 75.6%  valid JSON 100.0%
+200/347  field acc 75.5%  valid JSON 100.0%
+210/347  field acc 75.2%  valid JSON 100.0%
+220/347  field acc 75.2%  valid JSON 100.0%
+230/347  field acc 74.8%  valid JSON 100.0%
+240/347  field acc 74.4%  valid JSON 100.0%
+250/347  field acc 73.6%  valid JSON 100.0%
+260/347  field acc 73.2%  valid JSON 100.0%
+270/347  field acc 72.9%  valid JSON 100.0%
+280/347  field acc 73.6%  valid JSON 100.0%
+290/347  field acc 74.1%  valid JSON 100.0%
+300/347  field acc 74.2%  valid JSON 100.0%
+310/347  field acc 74.0%  valid JSON 100.0%
+320/347  field acc 74.3%  valid JSON 100.0%
+330/347  field acc 74.5%  valid JSON 100.0%
+340/347  field acc 74.9%  valid JSON 100.0%
+347/347  field acc 75.0%  valid JSON 100.0%
+{
+  "name": "qwen3-1.7b-base",
+  "split": "test",
+  "model": "Qwen/Qwen3-1.7B",
+  "adapter": null,
+  "load_4bit": false,
+  "n": 347,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 73.2,
+  "company_sim_mean": 0.899,
+  "date_exact_pct": 97.4,
+  "date_sim_mean": 0.991,
+  "address_exact_pct": 47.3,
+  "address_sim_mean": 0.888,
+  "total_exact_pct": 82.1,
+  "total_sim_mean": 0.912,
+  "field_accuracy_pct": 75.0,
+  "all_fields_exact_pct": 29.4,
+  "latency_s_median": 3.49,
+  "latency_s_mean": 3.42,
+  "peak_vram_mb": 3449,
+  "gpu_mem_clock_mhz_min": 7001
+}
+10/347  field acc 85.0%  valid JSON 100.0%
+20/347  field acc 83.8%  valid JSON 100.0%
+30/347  field acc 76.7%  valid JSON 100.0%
+40/347  field acc 78.8%  valid JSON 100.0%
+50/347  field acc 80.0%  valid JSON 100.0%
+60/347  field acc 78.8%  valid JSON 100.0%
+70/347  field acc 79.6%  valid JSON 100.0%
+80/347  field acc 80.3%  valid JSON 100.0%
+90/347  field acc 81.4%  valid JSON 100.0%
+100/347  field acc 81.8%  valid JSON 100.0%
+110/347  field acc 81.2%  valid JSON 100.0%
+120/347  field acc 81.3%  valid JSON 100.0%
+130/347  field acc 82.3%  valid JSON 100.0%
+140/347  field acc 82.3%  valid JSON 100.0%
+150/347  field acc 82.5%  valid JSON 100.0%
+160/347  field acc 82.5%  valid JSON 100.0%
+170/347  field acc 82.4%  valid JSON 100.0%
+180/347  field acc 82.2%  valid JSON 100.0%
+190/347  field acc 81.8%  valid JSON 100.0%
+200/347  field acc 81.4%  valid JSON 100.0%
+210/347  field acc 79.8%  valid JSON 100.0%
+220/347  field acc 78.4%  valid JSON 100.0%
+230/347  field acc 77.7%  valid JSON 100.0%
+240/347  field acc 78.2%  valid JSON 100.0%
+Traceback (most recent call last):
+  File "/home/saiv/Projects/llm-document-extraction/scripts/evaluate.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "/home/saiv/Projects/llm-document-extraction/scripts/evaluate.py", line 68, in main
+    raw = extractor(rec["text"])
+  File "/home/saiv/Projects/llm-document-extraction/src/llm_document_extraction/inference.py", line 62, in __call__
+    with urllib.request.urlopen(req, timeout=300) as resp:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/urllib/request.py", line 1360, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/urllib/request.py", line 1335, in do_open
+    r = h.getresponse()
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/home/saiv/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response

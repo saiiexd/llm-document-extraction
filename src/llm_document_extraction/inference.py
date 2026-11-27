@@ -7,7 +7,10 @@ Greedy decoding (always pick the most likely next token) makes results determini
 differences between systems come from the models, not from random sampling.
 """
 
+import http.client
 import json
+import time
+import urllib.error
 import urllib.request
 
 import torch
@@ -59,5 +62,13 @@ class OllamaExtractor:
             "options": {"temperature": 0, "num_predict": MAX_NEW_TOKENS, "seed": 42, "num_ctx": 4096},
         }).encode()
         req = urllib.request.Request(self.url, data=body, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=300) as resp:
-            return json.loads(resp.read())["message"]["content"]
+        # Retry: on 2026-11-27 the Ollama server was killed by the out-of-memory killer mid-run and
+        # restarted by systemd; without a retry one dropped request lost the whole run.
+        for attempt in range(5):
+            try:
+                with urllib.request.urlopen(req, timeout=300) as resp:
+                    return json.loads(resp.read())["message"]["content"]
+            except (urllib.error.URLError, ConnectionError, http.client.HTTPException):
+                if attempt == 4:
+                    raise
+                time.sleep(15)

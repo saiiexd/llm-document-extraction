@@ -1,0 +1,59 @@
+10/347  field acc 85.0%  valid JSON 100.0%
+20/347  field acc 83.8%  valid JSON 100.0%
+30/347  field acc 76.7%  valid JSON 100.0%
+40/347  field acc 78.8%  valid JSON 100.0%
+50/347  field acc 80.0%  valid JSON 100.0%
+60/347  field acc 78.8%  valid JSON 100.0%
+70/347  field acc 79.6%  valid JSON 100.0%
+80/347  field acc 80.3%  valid JSON 100.0%
+90/347  field acc 81.4%  valid JSON 100.0%
+100/347  field acc 81.8%  valid JSON 100.0%
+110/347  field acc 81.2%  valid JSON 100.0%
+120/347  field acc 81.3%  valid JSON 100.0%
+130/347  field acc 82.3%  valid JSON 100.0%
+140/347  field acc 82.3%  valid JSON 100.0%
+150/347  field acc 82.5%  valid JSON 100.0%
+160/347  field acc 82.5%  valid JSON 100.0%
+170/347  field acc 82.4%  valid JSON 100.0%
+180/347  field acc 82.2%  valid JSON 100.0%
+190/347  field acc 81.8%  valid JSON 100.0%
+200/347  field acc 81.4%  valid JSON 100.0%
+210/347  field acc 79.8%  valid JSON 100.0%
+220/347  field acc 78.4%  valid JSON 100.0%
+230/347  field acc 77.7%  valid JSON 100.0%
+240/347  field acc 78.2%  valid JSON 100.0%
+250/347  field acc 78.5%  valid JSON 100.0%
+260/347  field acc 78.5%  valid JSON 100.0%
+270/347  field acc 78.6%  valid JSON 100.0%
+280/347  field acc 78.8%  valid JSON 100.0%
+290/347  field acc 78.9%  valid JSON 100.0%
+300/347  field acc 79.5%  valid JSON 100.0%
+310/347  field acc 79.4%  valid JSON 100.0%
+320/347  field acc 79.5%  valid JSON 100.0%
+330/347  field acc 79.4%  valid JSON 100.0%
+340/347  field acc 79.8%  valid JSON 100.0%
+347/347  field acc 80.0%  valid JSON 100.0%
+{
+  "name": "qwen3-4b-ollama",
+  "split": "test",
+  "model": "qwen3:4b-instruct",
+  "adapter": null,
+  "load_4bit": false,
+  "n": 347,
+  "valid_json_pct": 100.0,
+  "company_exact_pct": 63.4,
+  "company_sim_mean": 0.843,
+  "date_exact_pct": 98.3,
+  "date_sim_mean": 0.999,
+  "address_exact_pct": 63.1,
+  "address_sim_mean": 0.95,
+  "total_exact_pct": 95.1,
+  "total_sim_mean": 0.977,
+  "field_accuracy_pct": 80.0,
+  "all_fields_exact_pct": 39.8,
+  "latency_s_median": 5.56,
+  "latency_s_mean": 5.57,
+  "peak_vram_mb": null,
+  "gpu_mem_clock_mhz_min": 7001
+}
+[?2026h[?25l[1G[K[?25h[?2026l[?25l[2K[1G[?25h
