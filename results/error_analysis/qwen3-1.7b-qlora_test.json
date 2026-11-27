@@ -1,0 +1,679 @@
+{
+  "name": "qwen3-1.7b-qlora",
+  "split": "test",
+  "n": 347,
+  "upper_bound_pct": {
+    "company": 98.0,
+    "date": 98.8,
+    "address": 86.7,
+    "total": 99.4
+  },
+  "n_wrong": {
+    "company": 18,
+    "date": 5,
+    "address": 58,
+    "total": 10
+  },
+  "counts": {
+    "company": {
+      "gold_not_in_ocr": 7,
+      "extra_text": 6,
+      "other": 3,
+      "punctuation_only": 1,
+      "truncated": 1
+    },
+    "date": {
+      "gold_not_in_ocr": 4,
+      "wrong_date": 1
+    },
+    "address": {
+      "gold_not_in_ocr": 35,
+      "punctuation_only": 10,
+      "extra_text": 8,
+      "truncated": 4,
+      "partial_overlap": 1
+    },
+    "total": {
+      "wrong_amount_picked": 10
+    }
+  },
+  "failures": [
+    {
+      "id": "X00016469670",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, 81750 MASAI, JOHOR",
+      "gold": "NO 2 & 4, JALAN BAYU 4, BANDAR SERI ALAM, B1750 MASAI, JOHOR"
+    },
+    {
+      "id": "X51005230621",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "LOT 13, JALAN SIN LIANHAP SDN BHD LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR.",
+      "gold": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR."
+    },
+    {
+      "id": "X51005230648",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "6.36",
+      "gold": "6.35"
+    },
+    {
+      "id": "X51005268275",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "263.02",
+      "gold": "278.80"
+    },
+    {
+      "id": "X51005288570",
+      "field": "address",
+      "category": "truncated",
+      "pred": "BATU 3, JALAN IPOH 51200 KL.",
+      "gold": "RIVERWALK VILLAGE BATU 3, JALAN IPOH 51200 KL."
+    },
+    {
+      "id": "X51005337867",
+      "field": "company",
+      "category": "gold_not_in_ocr",
+      "pred": "OLDTOWN WHITE COFFEE OLD TOWN KOPITIAM SDN BHD",
+      "gold": "OLD TOWN KOPITAM SND BHD"
+    },
+    {
+      "id": "X51005361906",
+      "field": "company",
+      "category": "gold_not_in_ocr",
+      "pred": "TEO HENG STATIONERY & BOOKS",
+      "gold": "TED HENG STATIONERY & BOOKS"
+    },
+    {
+      "id": "X51005365187",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.20, GROUND FLOOR, JALAN BS 10/6 TAMAN BUKIT SERDANG, SEKSYEN 10, 43300 SERI KEMBANGAN, SELANGOR DARUL EHSAN",
+      "gold": "NO.20. GROUND FLOOR, JALAN BS 10/6 TAMAN BUKIT SERDANG, SEKSYEN 10, 43300 SERI KEMBANGAN. SELANGOR DARUL EHSAN"
+    },
+    {
+      "id": "X51005433548",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "379, JALAN PERMAS SATU, BANDAR BARU PERMAS JAYA B1750 PLENTONG, JOHOR.",
+      "gold": "379, JALAN PERMAS SATU, BANDAR BARU PERMAS JAYA 81750 PLENTONG, JOHOR."
+    },
+    {
+      "id": "X51005433556",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "S117, SECOND FLOOR, AEON TEBRAU CITY, 1, JALAN DESA TEBRAU, TAMAN DESA TEBRAU, 81100 JOHOR BAHRU, JOHOR, 002105827328",
+      "gold": "S117, SECOND FLOOR, AEON TEBRAU CITY, 1, JALAN DESA TEBRAU, TAMAN DESA TEBRAU, 81100 JOHOR BAHRU, JOHOR."
+    },
+    {
+      "id": "X51005442322",
+      "field": "date",
+      "category": "gold_not_in_ocr",
+      "pred": "03 MAR 18",
+      "gold": "03 MAR 19"
+    },
+    {
+      "id": "X51005442334",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "12,JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR",
+      "gold": "12, JALAN TAMPOI 7/4,KAWASAN PARINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR"
+    },
+    {
+      "id": "X51005442366",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "NO 14& 16 JALAN PERMAS 4/3 BANDAR BARU PERMAS JAYA",
+      "gold": "NO 14& 16 JALAN PERMAS 4/3 BANDAR BARU PERMAS JAY"
+    },
+    {
+      "id": "X51005442382",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "12, JALAN TAMPOI 7/4,KAWASAN PERINDUSTRLAN TAMPOI,81200 JOHOR BAHRU,JOHOR",
+      "gold": "12, JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR"
+    },
+    {
+      "id": "X51005442388",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "CONTENTO (JM0761170-K)",
+      "gold": "CONTENTO"
+    },
+    {
+      "id": "X51005447841",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO 19-G& 19-1 & 19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI",
+      "gold": "NO 19-G& 19-1& 19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI"
+    },
+    {
+      "id": "X51005447844",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "13, JLN TASIK UTAMA 8 MEDAN NIAGA DAMAI SG BESI 57000 KL",
+      "gold": "13, JLN TASIK UTAMA 8 MEDAN NIAGA DAMAI SG BESI"
+    },
+    {
+      "id": "X51005447851",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO 19-G& 19-1& 19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI",
+      "gold": "NO 19-G&19-1&19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI"
+    },
+    {
+      "id": "X51005568855",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "NO 8, JALAN 7/118B, DESA TUN RAZAK 56000 KUALA LUMPUR, MALAYSIA CHERAS LEISURE MALL",
+      "gold": "NO 8, JALAN 7/118B, DESA TUN RAZAK 56000 KUALA LUMPUR, MALAYSIA"
+    },
+    {
+      "id": "X51005568866",
+      "field": "date",
+      "category": "wrong_date",
+      "pred": "25 AUG - 3 SEPT 2017",
+      "gold": "20/08/17"
+    },
+    {
+      "id": "X51005568887",
+      "field": "date",
+      "category": "gold_not_in_ocr",
+      "pred": "06/04/2017",
+      "gold": "26/04/2017"
+    },
+    {
+      "id": "X51005587261",
+      "field": "date",
+      "category": "gold_not_in_ocr",
+      "pred": "23/03/2017",
+      "gold": "23/03/17"
+    },
+    {
+      "id": "X51005587261",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT PT 5121, PER, KLANG, SEK, 27 40000 SHAH ALAM, SELANGOR",
+      "gold": "LOT PT 5121, PER. KLANG, SEK. 27 40000 SHAH ALAM, SELANGOR"
+    },
+    {
+      "id": "X51005605295",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT G01, KL FESTIVAL CITY, NO. 67 JIN JBU KOTA IMN DANAW KOTA, KL",
+      "gold": "LOT GO1, KL FESTIVAL CITY, NO. 67 JIN IBU KOTA TMN DANAU KOTA, KL"
+    },
+    {
+      "id": "X51005621482",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO 57, JALAN SS 3/29, 47300 PETALING JAYA, SELANGOR.",
+      "gold": "NO 57, JALAN SS 3/29, 47300 PETALING JAYA, SELANGOR"
+    },
+    {
+      "id": "X51005663274",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 7, SIMPANG OFF BATU VILLAGE, JALAN IPOH BATU 5, 51200 KUALA LUMPUR, MALAYSIA",
+      "gold": "NO 7, SIMPANG OFF BATU VILLAGE, JALAN IPOH BATU 5, 51200 KUALA LUMPUR. MALAYSIA"
+    },
+    {
+      "id": "X51005663300",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 7, SIMPANG OFF BATU VILLAGE, JALAN IPOH BATU 5, 51200 KUATA LUMPUR MALAYSIA",
+      "gold": "NO 7, SIMPANG OFF BATU VILLAGE, JALAN IPOH BATU 5, 51200 KUALA LUMPUR MALAYSIA"
+    },
+    {
+      "id": "X51005675914",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT 1-0-2, JLN 1/50, DIAMOND SQUARE, OFF JLN GOMBAK 53000 KUALA LUMPER",
+      "gold": "LOT 1-0-2, JLN 1/50, DIAMOND SQUARE, OFF JLN GOMBAK 53000 KUALA LUMPUR"
+    },
+    {
+      "id": "X51005676535",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR.",
+      "gold": "NO 290, JALAN AIR PANAS, SETAPAK, 53200, KUALA LUMPUR"
+    },
+    {
+      "id": "X51005677333",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "96.00",
+      "gold": "101.76"
+    },
+    {
+      "id": "X51005715455",
+      "field": "company",
+      "category": "gold_not_in_ocr",
+      "pred": "99 SPEED MAPT S/B",
+      "gold": "99 SPEED MART S/B"
+    },
+    {
+      "id": "X51005719857",
+      "field": "address",
+      "category": "truncated",
+      "pred": "LOT 26-27, LEVEL G2, JLN DUTAMAS 1, SOLARIS DUTAMAS,50480 KL.",
+      "gold": "PUBLIKA SHOPPING GALLERY LOT 26-27 ,LEVEL G2,JLN DUTAMAS 1, SOLARIS DUTAMAS,50480 KL."
+    },
+    {
+      "id": "X51005719888",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "BATU 11 , SG BULOH , 47000 SELANGOR.",
+      "gold": "BATU 11 . SG BULOH , 47000 SELANGOR ."
+    },
+    {
+      "id": "X51005719898",
+      "field": "company",
+      "category": "punctuation_only",
+      "pred": "MR. D.I.Y. (KUCHAI) SDN BHD",
+      "gold": "MR. D. I. Y. (KUCHAI) SDN BHD"
+    },
+    {
+      "id": "X51005724623",
+      "field": "company",
+      "category": "gold_not_in_ocr",
+      "pred": "KEDA PAPAN YEW CHUAN",
+      "gold": "KEDA PAPAN YEW CHJAN"
+    },
+    {
+      "id": "X51005724623",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT 276 JALAN BANTING 43800 DEN SELANGOR",
+      "gold": "LOT 276 JALAN BANTING 800 DEN SELANGOR."
+    },
+    {
+      "id": "X51005745213",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.52, JALAN BULAN U5/BT, BANDAR PINGGALRAN SUBANG, SUNGAL BULOH, 40150 SHAH ALAM, SEL.",
+      "gold": "NO.52, JALAN BULAN U5/BT, BANDAR PINGGLRAN SUBANG, SUNGAL BULOH, 40150 SHAH ALAM, SEL."
+    },
+    {
+      "id": "X51005745298",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "3.99",
+      "gold": "4.00"
+    },
+    {
+      "id": "X51005746204",
+      "field": "company",
+      "category": "gold_not_in_ocr",
+      "pred": "BEMED (SP) SDN. BHD.",
+      "gold": "BEMED (SP) SDN BHD."
+    },
+    {
+      "id": "X51005746204",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.49, JALAN DLNARG U3/G, SUBANG PERDANA, 40150 SHAH ALAM, SELANGOR D.E",
+      "gold": "NO.49, JALAN DLNARG U3/G, SUBANG PERDANA, 40150 SHAH ALAM, SELANGOR D.E."
+    },
+    {
+      "id": "X51005746206",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO. 10-G. GROUND FLOOR, JALAN DINAR D, U3/D. TAMAN SUBANG PERDANA, SEK U3. 40150 SHAH ALAM, SELANGOR.",
+      "gold": "NO. 10-G, GROUND FLOOR. JALAN DINAR D, U3/D. TAMAN SUBANG PEADANA. SEK U3. 40150 SHAH ALAM, SELANGOR."
+    },
+    {
+      "id": "X51005749904",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "28-G, GROUND FLOOR, JALAN DINAR A U3/A, TMN SUBANG PERDANA, 40150 SHAH ALAM, SELANGOR.",
+      "gold": "28-G, GROUND FLOOR, JALAN DINAR A U3/A, TMN SUBANG PERDANA, 40150 SHAN ALAM, SELANGOR."
+    },
+    {
+      "id": "X51005757233",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "IOI MALL G31 & G32, GRD FLR, IOI MALL BANDAR PUCHONG JAYA",
+      "gold": "G31 & G32, GRD FLR, IOI MALL BANDAR PUCHONG JAYA"
+    },
+    {
+      "id": "X51005764154",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO. 10-G, GROUND FLOOR, JALAN DINAR D, U3/D TAMAN SUBANG PERDANA, SEK U3, 40150 SHAH ALAM.SELANGOR",
+      "gold": "NO . 10-G. GROUND FLOOR. JALAN DINAR D. U3/D TAMAN SUBANG PERDANA. SEK U3. 40150 SHAH ALAM. SELANGOR"
+    },
+    {
+      "id": "X51005806695",
+      "field": "company",
+      "category": "other",
+      "pred": "JUWITA WEDDINGS",
+      "gold": "SAYANG YOU STATION SDN BHD"
+    },
+    {
+      "id": "X51005806696",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "7.65",
+      "gold": "7.20"
+    },
+    {
+      "id": "X51005806719",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.42, PASAR BORONG SELANGOR JALAN PUTRA PERMAI, 43300 SERI KEMBANGAN, SELANGOR.",
+      "gold": "NO. 42, PASAR BORONG SELANGOR JALAN PUTRA PERMAI, 43300 SERI KEMBANGAN. SELANGOR."
+    },
+    {
+      "id": "X51005806720",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.42, PASAR BORONG SELANGOR, JALAN PUTRA PERMAI, 43300 SERI KEMBANGAN, SELANGOR,",
+      "gold": "NO.42, PASAR BORONG SELANGOR. JALAN PUTRA PERMAI, 43300 SERI KEMBANGAN. SELANGOR."
+    },
+    {
+      "id": "X51006008206",
+      "field": "address",
+      "category": "partial_overlap",
+      "pred": "LOT SATZ 23, MEZZANINE LEVEL SATELLITE BUILDING KUALA LUMPUR INTERNATIONAL AIRPORT",
+      "gold": "LOT SATMZ 23, MEZZANINE LEVEL SATELLITE BUILDING KUALA LUMPUR INTERNATIONAL AIRPORT"
+    },
+    {
+      "id": "X51006329183",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.5 & 7 , JALAN TSJ 2. TAMAN SUBANG JASA KG BARU SUBANG. 40150 SHAH ALAM SELANGOR DARUL EHSAN",
+      "gold": "NO.5 & 7 , JALAN TSJ 2. TAMAN SUBANG JASA KG. BARU SUBANG. 40150 SHAH ALAM SELANGOR DARUL EHSAN"
+    },
+    {
+      "id": "X51006332641",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "9, JALAN SUBANG JASA 3, 40150 SHAH ALAM, SELANGOR.",
+      "gold": "9, JALAN SUBANG JASA 3, 40150 SHAH ALAM. SELANGOR."
+    },
+    {
+      "id": "X51006334927",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "CALTEX BIRU PETROLEUM CO.NO:001684044-P",
+      "gold": "BIRU PETROLEUM"
+    },
+    {
+      "id": "X51006349085",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "8B, JALAN LUMPUR, OFF JALAN PUTRA, 05100 ALOR SETAR, KEDAH.",
+      "gold": "8B, JALAN LUMPUR,OFF JALAN PUTRA,05100 ALOR SETAR,KEDAH,"
+    },
+    {
+      "id": "X51006388081",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "11.00",
+      "gold": "27.50"
+    },
+    {
+      "id": "X51006414433",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "12, JALAN TAMPOI 7/4 KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR",
+      "gold": "12, JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR"
+    },
+    {
+      "id": "X51006414512",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT PTD 101051 JALAN PERMAS 10/10 8175 MASAI, JOHOR",
+      "gold": "LOT PTD 101051 JALAN PERMAS 10/10 81750 MASAI, JOHOR"
+    },
+    {
+      "id": "X51006414532",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "THE GEOVENTURE (FREEDOM OPTIMUM SDN BHD)",
+      "gold": "FREEDOM OPTIMUM SDN BHD"
+    },
+    {
+      "id": "X51006414532",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "C1 SEAFRONT, BERJAYA WATERFRONT COMPLEX, 88 JALAN IBRAHIM SULTAN, STULANG LAUT 80300, JOHOR BAHRU, JOHOR.",
+      "gold": "C1 SEAFRONT, BER JAYA WATERFRONT COMPLEX, 88 JALAN IBRAHIM SULTAN, STULANG LAUT 80300, JOHOR BAHRU, JOHOR."
+    },
+    {
+      "id": "X51006414600",
+      "field": "company",
+      "category": "gold_not_in_ocr",
+      "pred": "AEON CO. (M) BHD",
+      "gold": "AEON CO. (M) SDN BHD"
+    },
+    {
+      "id": "X51006414708",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "50,JALAN SUTERA TANJUNG 5/4 TAMAN SUTERA UTAMA, 81300 SKUDAI JOHOR",
+      "gold": "50,JALAN SUTERA TANJUNG 5/4 TAMAN SUTERA UTAMA, 81300 SKUDAI ,JOHOR"
+    },
+    {
+      "id": "X51006556610",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO.2, JALAN METRO PERDANA TIMUR 11, KEPONG ENTERPRENUERS PARK, OFF JALAN KEPONG, 52100 KUALA LUMPUR.",
+      "gold": "NO.2, JALAN METRO PERDANA TIMUR 11. KEPONG ENTERPRENUERS PARK, OFF JALAN KEPONG. 52100 KUALA LUMPUR."
+    },
+    {
+      "id": "X51006556806",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM, SELANGOR.",
+      "gold": "LOT 3, JALAN PELABUR 23/1, 40300 SHAH ALAM SELANGOR."
+    },
+    {
+      "id": "X51006619503",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.8,JALAN LANG KUNING, KEPONG BARU 52100 KUALA LUMPUR.",
+      "gold": "NO.8,JALAN LANG KUNING, KEPONG BARU, 52100 KUALA LUMPUR."
+    },
+    {
+      "id": "X51006619506",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO.8,JALAN LANG KUNING, KEPONG BARU, 52100 KUALA LUMPUR.",
+      "gold": "NO.8,JALAN LANG KUNING, KEPONG BARU, 52100 KUALA LUMPUR"
+    },
+    {
+      "id": "X51006619507",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "LEVEL 6, BANGUNAN TH, DAMANSARA UPTOWN3 NO.3, JALAN SS21/39,47400 PETALING JAYA SELANGOR",
+      "gold": "NO.3, JALAN SS21/39,47400 PETALING JAYA SELANGOR"
+    },
+    {
+      "id": "X51006619784",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT TC007 & 008, 3ND FLOOR, SG. WANG PLAZA",
+      "gold": "LOT TC007 & 008, 3RD FLOOR, SG. WANG PLAZA"
+    },
+    {
+      "id": "X51006619842",
+      "field": "date",
+      "category": "gold_not_in_ocr",
+      "pred": "3 JUN 2016",
+      "gold": "03 JUN 2016"
+    },
+    {
+      "id": "X51006619863",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "2.11",
+      "gold": "2.10"
+    },
+    {
+      "id": "X51006647984",
+      "field": "company",
+      "category": "other",
+      "pred": "KECHARA OASIS",
+      "gold": "KECHARA VEGETARIAN RESTAURANT S/B"
+    },
+    {
+      "id": "X51006647984",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "63&67-P1, BLOCK D, THE SUITE, JAYA ONE, NO. 72A, JALAN UNIVERSITI, 46200,PETALING JAYA,SELANGOR.",
+      "gold": "NO. 72A, JALAN UNIVERSITI, 46200, PETALING JAYA, SELANGOR."
+    },
+    {
+      "id": "X51006733495",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "13.40",
+      "gold": "14.20"
+    },
+    {
+      "id": "X51006828199",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT 2-25, SUNWAY VELOCITY MALL LINGKARAN SV, SUNWAY VELOCITY 55100 KUALA LUMPUR",
+      "gold": "LOT 2-25, SUNWAY VELOCITY MALL LINGKARAN SV, SUNWAY VELOCITY, 55100 KUALA LUMPUR"
+    },
+    {
+      "id": "X51006857540",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "BECON STATIONER BECON ENTERPRISE SDN BHD",
+      "gold": "BECON ENTERPRISE SDN BHD"
+    },
+    {
+      "id": "X51006912959",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "11.00",
+      "gold": "10.90"
+    },
+    {
+      "id": "X51006912976",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "LOT 2110&2111 JALAN PERMAS UTARA BANDAR BARU PERMAS 81750 JOHOR BAHRU JOHOR",
+      "gold": "LOT 2110&2111 JALAN PERMAS UTARA BANDAR BARU PERMAS 81750,JOHOR BAHRU JOHOR"
+    },
+    {
+      "id": "X51006913060",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "12, JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR",
+      "gold": "2, JALAN TAMPOI 7/4,KAWASAN PERINDUSTRIAN TAMPOI,81200 JOHOR BAHRU,JOHOR"
+    },
+    {
+      "id": "X51007225406",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "B12, JALAN SS 15/4D 47500 SUBANG JAYA,",
+      "gold": "B12, JALAN SS 15/4D, 47500 SUBANG JAYA,"
+    },
+    {
+      "id": "X51007391390",
+      "field": "address",
+      "category": "extra_text",
+      "pred": "NO.3343, GROUND FLOOR, JALAN 18/32, TAMAN SRI SERDANG, 43300 SERI KEMBANGAN, 603-9545 1212",
+      "gold": "NO.3343, GROUND FLOOR, JALAN 18/32, TAMAN SRI SERDANG, 43300 SERI KEMBANGAN,"
+    },
+    {
+      "id": "X51007579714",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "NASI KANDAR PELITA PELITA SAMUDRA PERTAMA (M) SDN BHD.",
+      "gold": "PELITA SAMUDRA PERTAMA (M) SDN BHD."
+    },
+    {
+      "id": "X51007579719",
+      "field": "company",
+      "category": "other",
+      "pred": "RESTORAN JEJANTAS SG. BULOH, ARAH UTARA, PLUS BERHAD.",
+      "gold": "SOUP & PORRIDGE"
+    },
+    {
+      "id": "X51007579719",
+      "field": "address",
+      "category": "truncated",
+      "pred": "LOT S10NB & S12NB,",
+      "gold": "LOT S10NB & S12NB, RESTORAN JEJANTAS SG. BULOH, ARAH UTARA, PLUS BERHAD."
+    },
+    {
+      "id": "X51007846358",
+      "field": "company",
+      "category": "extra_text",
+      "pred": "OLD TOWN WHITE COFFE EXQUISITE GARDEN SDN BHD",
+      "gold": "EXQUISITE GARDEN SDN BHD"
+    },
+    {
+      "id": "X51007846358",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "LOT NO R134,GIANT HYPERMARKET PLENTONG NO3, JALAN MASAI LAMA 81750 MASAI. JOHOR BAHRU",
+      "gold": "LOT NO R134,GIANT HYPERMARKET PLENTONG NO3, JALAN MASAI LAMA 81750 MASAI. JAHOR BAHRU"
+    },
+    {
+      "id": "X51007846358",
+      "field": "total",
+      "category": "wrong_amount_picked",
+      "pred": "28.02",
+      "gold": "28.00"
+    },
+    {
+      "id": "X51007846397",
+      "field": "company",
+      "category": "gold_not_in_ocr",
+      "pred": "UNIHAKKA INTERNATIONAL SDN BHD",
+      "gold": "UNIHAKKA INTERANTIONAL SDN BHD"
+    },
+    {
+      "id": "X51007846400",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO 4, JALAN PERMAS 10/5, BANDAR BARU PERMAS JAYA. 81750 JOHOR BAHRU, JOHOR.",
+      "gold": "NO 4, JALAN PERMAS 10/5. BANDAR BARU PERMAS JAYA, 81750 JOHOR BAHRU, JOHOR."
+    },
+    {
+      "id": "X51008042787",
+      "field": "company",
+      "category": "truncated",
+      "pred": "FISH FARM THAI RESTAURANT",
+      "gold": "VEG FISH FARM THAI RESTAURANT S/B"
+    },
+    {
+      "id": "X51008042787",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "KM 4, JIN AMPANG, HULU LANGAT, 68000 AMAPNG, SELANGOR.",
+      "gold": "KM 4, JLN AMPANG, HULU LANGAT, 68000 AMAPNG, SELANGOR."
+    },
+    {
+      "id": "X51008099100",
+      "field": "address",
+      "category": "truncated",
+      "pred": "JALAN TEMENGGUNG 23/9 BANDAR MAHKOTA CHERAS 43200 SELANGOR DARUL EHSAN, MALAYSIA",
+      "gold": "NO.19 & 21 JALAN TEMENGGUNG 23/9 BANDAR MAHKOTA CHERAS 43200 SELANGOR DARUL EHSAN, MALAYSIA"
+    },
+    {
+      "id": "X51009447842",
+      "field": "address",
+      "category": "punctuation_only",
+      "pred": "NO 19-G& 19-1&19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI",
+      "gold": "NO 19-G& 19-1& 19-2 JALAN TASIK UTAMA 4, MEDAN NIAGA TASIK DAMAI"
+    },
+    {
+      "id": "X51009453729",
+      "field": "address",
+      "category": "gold_not_in_ocr",
+      "pred": "NO.32 & 33, JALAN SR 1/9 SEKSYEN 9, TAMAN SERDANG RAYA, 43300 SERI KEMBANGAN, SELANGOR DARUL EHSAN",
+      "gold": "NO.32 & 33, JALAN SR 1/9, SEKSYEN 9, TAMAN SERDANG RAYA, 43300 SERI KEMBANGAN, SELANGOR DARUL EHSAN"
+    }
+  ]
+}

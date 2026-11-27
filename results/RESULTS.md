@@ -25,9 +25,9 @@ Accuracy-vs-latency chart: not drawn yet (no test run with a valid latency).
 |---|---|---|---|---|---|---|---|---|---|
 | qwen3-0.6b-base | 65.1 | 19.0 | 100.0 | 60.3 | 92.1 | 25.4 | 82.5 | throttled | 1265 |
 | qwen3-1.7b-base | 72.2 | 25.4 | 100.0 | 66.7 | 100.0 | 41.3 | 81.0 | throttled | 3430 |
-| qwen3-1.7b-qlora | not run | not run | not run | not run | not run | not run | not run | not run | not run |
+| qwen3-1.7b-qlora | 96.4 | 85.7 | 100.0 | 98.4 | 100.0 | 88.9 | 98.4 | 3.85 | 1543 |
 | qwen3-4b-ollama | 82.1 | 46.0 | 100.0 | 69.8 | 100.0 | 61.9 | 96.8 | throttled | n/a |
 
-Fine-tuning gain: not available yet (needs both qwen3-1.7b-base and qwen3-1.7b-qlora on this split).
+Fine-tuning gain (qwen3-1.7b-qlora minus qwen3-1.7b-base): field accuracy +24.2 pp, all fields exact +60.3 pp. Note: qwen3-1.7b-qlora ran on a 4-bit base and qwen3-1.7b-base in bf16, so this gain also includes the effect of 4-bit loading.
 
 ![Per-field exact match, val](charts/field_exact_val.png)
