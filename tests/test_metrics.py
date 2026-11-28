@@ -1,3 +1,8 @@
+import json
+from pathlib import Path
+
+import pytest
+
 from llm_document_extraction.metrics import normalise, parse_output, score_one, summarise
 from llm_document_extraction.prompts import build_messages
 
@@ -55,3 +60,15 @@ def test_prompt_contains_receipt_and_rules():
     msgs = build_messages("SHOP\nTOTAL 9.00")
     assert msgs[0]["role"] == "system" and "JSON" in msgs[0]["content"]
     assert msgs[1]["content"].endswith("SHOP\nTOTAL 9.00")
+
+
+def test_every_gold_label_scores_perfectly_against_itself():
+    # DECISIONS.md claims the metric gives the gold labels 100% against themselves (nothing in
+    # normalise breaks a real label). Needs data/processed from prepare_data.py, so CI skips it.
+    files = sorted((Path(__file__).resolve().parents[1] / "data" / "processed").glob("*.jsonl"))
+    if not files:
+        pytest.skip("data/processed not built (run scripts/prepare_data.py)")
+    targets = [json.loads(line)["target"] for f in files for line in f.read_text().splitlines() if line.strip()]
+    assert len(targets) == 973
+    failures = [t for t in targets if not score_one(t, json.loads(t))["all_exact"]]
+    assert failures == []
