@@ -15,8 +15,8 @@ Try it:
        -d '{"text": "BOOK TA .K (TAMAN DAYA) SDN BHD\nNO.53 55,57 & 59, JALAN SAGU 18\nTOTAL 9.00"}'
   Interactive docs: http://localhost:8000/docs
 
-Note: 4-bit serving can score slightly differently from an evaluation run made in bf16, because
-the weights are rounded differently. Report the setting you evaluated, not the one you served.
+Note: the default (4-bit base + adapter) is the setting the fine-tuned model was evaluated in. Serving
+with LOAD_4BIT=0 rounds the weights differently and can score slightly differently.
 """
 
 import os
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STATIC = Path(__file__).resolve().parent / "static"
 INDEX_HTML = STATIC / "index.html"       # the browser page served at /
 DEMO_DATA = STATIC / "demo_data.json"    # saved test results the page shows; built by scripts/build_demo_data.py
-MAX_CHARS = 20_000  # over 10x our longest receipt (check: max len of data/processed/*.jsonl text); blocks abuse, not real receipts
+MAX_CHARS = 20_000  # ~14x the longest SROIE receipt (1,368 characters); blocks abuse, not real receipts
 
 Extractor = Callable[[str], str]  # receipt text in, raw model output out (HFExtractor fits this)
 

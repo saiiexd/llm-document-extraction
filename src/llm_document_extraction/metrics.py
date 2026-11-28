@@ -18,7 +18,8 @@ from llm_document_extraction.data import FIELDS
 def parse_output(raw: str) -> dict | None:
     """Extract the JSON object from a model's raw text. Returns None if there is no valid one.
 
-    Models sometimes wrap JSON in ```json fences or add a sentence; we take the first {...} block.
+    Models sometimes wrap JSON in ```json fences or add a sentence; we take everything from the first
+    "{" to the last "}" (greedy match), so a single object with nested braces stays whole.
     Valid means: parses as JSON, is an object, and has all 4 fields.
     """
     match = re.search(r"\{.*\}", raw, flags=re.DOTALL)

@@ -3,7 +3,7 @@
 Examples:
   uv run python scripts/evaluate.py --name qwen3-1.7b-base --hf Qwen/Qwen3-1.7B
   uv run python scripts/evaluate.py --name qwen3-4b-ollama --ollama qwen3:4b-instruct
-  uv run python scripts/evaluate.py --name qwen3-1.7b-qlora --hf Qwen/Qwen3-1.7B --adapter models/qwen3-1.7b-qlora
+  uv run python scripts/evaluate.py --name qwen3-1.7b-qlora --hf Qwen/Qwen3-1.7B --adapter models/qwen3-1.7b-qlora --load-4bit
 
 Writes:
   results/predictions/<name>_<split>.jsonl   every raw output + its scores (for error analysis)
