@@ -1,50 +1,71 @@
-# Document Information Extraction using Fine-Tuned LLM (QLoRA)
+# Receipt Field Extraction with a Fine-Tuned Small LLM (QLoRA)
 
 [![tests](https://github.com/saiiexd/llm-document-extraction/actions/workflows/tests.yml/badge.svg)](https://github.com/saiiexd/llm-document-extraction/actions/workflows/tests.yml)
+[![demo](https://github.com/saiiexd/llm-document-extraction/actions/workflows/pages.yml/badge.svg)](https://saiiexd.github.io/llm-document-extraction/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)
 
-A small open LLM (Qwen3-1.7B) fine-tuned with QLoRA on a 6 GB laptop GPU to read the OCR text of a
-scanned receipt and return `company`, `date`, `address` and `total` as JSON, compared against the
-same model without fine-tuning and against a larger 4B model.
+I fine-tuned a small open LLM (Qwen3-1.7B) with QLoRA on a 6 GB laptop GPU. It reads the OCR text of a
+scanned receipt and returns `company`, `date`, `address` and `total` as JSON. I compare it with the same
+model without fine-tuning, a smaller 0.6B model, and a larger 4B model.
 
-**Result on the 347 held-out test receipts:** field accuracy 75.0% → **93.4%** after fine-tuning; receipts with all four fields exactly right 29.4% → **76.4%**; valid JSON 100.0%. Training took 33.4 min on an RTX 3050 Laptop GPU (6 GB), peak 4871 MB.
+**Result on 347 held-out test receipts:** field accuracy 75.0% → **93.4%** after fine-tuning; receipts
+with all four fields exactly right 29.4% → **76.4%**; valid JSON 100%. Training took 33.4 min on an
+RTX 3050 Laptop GPU (6 GB), peak 4,871 MB.
+
+**[Live demo](https://saiiexd.github.io/llm-document-extraction/)** ·
+**[Model on Hugging Face](https://huggingface.co/saiiexd/qwen3-1.7b-qlora-receipt-extraction)** ·
+[Full results](results/RESULTS.md) · [Decision log](DECISIONS.md)
+
+![Results page of the web demo](docs/images/demo-results.png)
 
 ## Problem
 
-Businesses process large volumes of receipts and invoices. Large hosted LLMs extract fields well, but
-they are slow, cost money per call and send documents to a third party. The question here: can a
-small model, fine-tuned cheaply with QLoRA and running locally on a laptop GPU, do the job reliably?
+Businesses process large numbers of receipts and invoices. Large hosted LLMs extract fields well, but they
+cost money per call, add latency and send documents to a third party. Can a small model, fine-tuned
+cheaply and running locally on a laptop GPU, do the job reliably?
 
-## Approach
+## How it works
 
-1. **Data.** SROIE (ICDAR 2019 Task 3): 973 scanned receipts with OCR text and four labelled fields.
-   Splits: train 563 / validation 63 (carved from the official train set, seed 42) / test 347 (official).
+```mermaid
+flowchart LR
+    A[Receipt OCR text] --> B[Fixed instruction prompt]
+    B --> C[Qwen3-1.7B, 4-bit<br/>+ LoRA adapter]
+    C --> D["JSON: company, date,<br/>address, total"]
+    D --> E[Exact-match scoring<br/>per field]
+```
+
+1. **Data.** SROIE (ICDAR 2019, Task 3): 973 scanned receipts with OCR text and four labelled fields.
+   Split: train 563 / validation 63 (10% of the official train set, seed 42) / test 347 (official).
    A data check found that one public copy of the dataset cuts every OCR line at its first comma: the
-   gold address appeared in the text for 4% of receipts. Reading the original OCR files raised that
-   to 86% (`DECISIONS.md`).
-2. **One fixed prompt** for every system, describing the labelling rules (`src/llm_document_extraction/prompts.py`).
-3. **Metric written and tested before any model ran:** per-field exact match after light normalisation,
-   plus valid-JSON rate (`src/llm_document_extraction/metrics.py`).
-4. **Baselines (no fine-tuning):** Qwen3-0.6B and Qwen3-1.7B (transformers, bf16) and qwen3:4b-instruct
-   (Ollama, 4-bit GGUF).
-5. **QLoRA fine-tuning** of Qwen3-1.7B: frozen NF4 4-bit base + LoRA r=16 on all 7 linear projections,
-   17.4M trainable parameters (1.0%), 3 epochs, loss on the answer tokens only (`scripts/train_qlora.py`).
-   The epoch was chosen on validation loss; the test set was used once, at the end.
-6. **Error analysis** of every wrong field, sorted into categories (`scripts/error_analysis.py`).
-7. **Serving:** FastAPI endpoint (`src/llm_document_extraction/serve.py`).
+   labelled address appeared in the text for only 4% of receipts. Reading the original OCR files raised
+   that to 86%.
+2. **One fixed prompt** for every model, stating the labelling rules (`prompts.py`).
+3. **Metric written and tested before any model ran:** per-field exact match after light normalisation
+   (case, spaces, currency, commas), plus valid-JSON rate (`metrics.py`).
+4. **Baselines without fine-tuning:** Qwen3-0.6B and Qwen3-1.7B (transformers, bf16) and
+   qwen3:4b-instruct (Ollama, 4-bit).
+5. **QLoRA fine-tuning** of Qwen3-1.7B. The base is frozen in 4-bit NF4. LoRA r=16 goes on all 7 linear
+   projections: 17.4M trainable parameters, 1.0% of the model. Training ran 3 epochs, with the loss on
+   the answer tokens only (`scripts/train_qlora.py`). I chose the epoch on validation and used the test
+   set once, at the end.
+6. **Error analysis.** Every wrong field is sorted into a category (`scripts/error_analysis.py`).
+7. **Serving.** A FastAPI API (`POST /extract`) and a web demo with results, a before/after explorer
+   over all 347 test receipts, and live extraction (`serve.py`, `static/index.html`).
 
 ## Results (test set, 347 receipts)
 
-| System | Field acc % | All fields exact % | Valid JSON % | Company exact % | Date exact % | Address exact % | Total exact % | Median latency s | Peak VRAM MB |
+| System | Field acc % | All fields exact % | Valid JSON % | Company % | Date % | Address % | Total % | Median latency s | Peak VRAM MB |
 |---|---|---|---|---|---|---|---|---|---|
 | qwen3-0.6b-base | 67.4 | 25.1 | 100.0 | 63.4 | 88.5 | 38.9 | 78.7 | 2.69 | 1279 |
 | qwen3-1.7b-base | 75.0 | 29.4 | 100.0 | 73.2 | 97.4 | 47.3 | 82.1 | 3.49 | 3449 |
-| qwen3-1.7b-qlora | 93.4 | 76.4 | 100.0 | 94.8 | 98.6 | 83.3 | 97.1 | 3.61 | 1566 |
+| **qwen3-1.7b-qlora** | **93.4** | **76.4** | 100.0 | 94.8 | 98.6 | 83.3 | 97.1 | 3.61 | 1566 |
 | qwen3-4b-ollama | 80.0 | 39.8 | 100.0 | 63.4 | 98.3 | 63.1 | 95.1 | 5.56 | n/a |
 
-Fine-tuning gain (qwen3-1.7b-qlora minus qwen3-1.7b-base): field accuracy +18.4 pp, all fields exact +47.0 pp. Note: qwen3-1.7b-qlora ran on a 4-bit base and qwen3-1.7b-base in bf16, so this gain also includes the effect of 4-bit loading.
-
-Full tables (test and validation) and charts: [`results/RESULTS.md`](results/RESULTS.md).
-Every number is generated by `scripts/make_report.py` from `results/metrics/*.json`.
+Fine-tuning gain (qwen3-1.7b-qlora minus qwen3-1.7b-base): field accuracy +18.4 pp, all fields exact
++47.0 pp. The fine-tuned model ran on a 4-bit base and the base model in bf16, so this gain also includes
+the effect of 4-bit loading. Every number is generated by `scripts/make_report.py` from
+`results/metrics/*.json`; validation tables and charts are in [`results/RESULTS.md`](results/RESULTS.md).
 
 ## Error analysis (fine-tuned model, test)
 
@@ -55,47 +76,107 @@ Every number is generated by `scripts/make_report.py` from `results/metrics/*.js
 | address | 58 | gold_not_in_ocr 35, punctuation_only 10, extra_text 8, truncated 4, partial_overlap 1 |
 | total | 10 | wrong_amount_picked 10 |
 
-46 of the 91 wrong fields are `gold_not_in_ocr`: the labelled value does not appear verbatim in the OCR text (OCR errors or label noise). Most of these cannot be copied from the text, but the category is checked first, so it also absorbs some real model errors; it is not a clean "unreachable" count. Example: one gold address has the OCR typo "B1750" while the model wrote the correct postcode "81750". Address is the hardest field. The one post-processing fix tried (strip a trailing company registration number) helped the base models on validation but not the fine-tuned model, which had already learned the labelling convention, so it was not applied to test.
+46 of the 91 wrong fields are `gold_not_in_ocr`: the labelled value does not appear verbatim in the OCR
+text (OCR errors or label noise). Most of these cannot be copied from the text. The category is checked
+first, though, so it also absorbs some real model errors; it is not a clean "unreachable" count.
 
-Details and examples: [`results/error_analysis/qwen3-1.7b-qlora_test.md`](results/error_analysis/qwen3-1.7b-qlora_test.md).
+For example, one labelled address contains the OCR typo "B1750" while the model wrote the correct postcode
+"81750". Address is the hardest field. One post-processing fix (strip a trailing company registration
+number) helped the base models on validation but not the fine-tuned model, which had already learned the
+labelling convention, so it was not applied to test.
 
-## Run it
+Details: [`results/error_analysis/qwen3-1.7b-qlora_test.md`](results/error_analysis/qwen3-1.7b-qlora_test.md).
+
+## Web demo
+
+![Explore tab: base vs fine-tuned answers for one test receipt](docs/images/demo-explore.png)
+
+- **Results** shows the headline numbers, per-field accuracy and the comparison with other models.
+- **Explore receipts** shows base vs fine-tuned answers for each of the 347 test receipts, marked
+  right or wrong. Filters include "fixed by fine-tuning" and "still wrong".
+- **Try it** runs the model on pasted receipt text. It needs the local server and a GPU.
+
+The page never scores anything itself. `scripts/build_demo_data.py` joins the saved metrics, predictions
+and error categories into `demo_data.json`.
+
+The [hosted version](https://saiiexd.github.io/llm-document-extraction/) is built by
+`.github/workflows/pages.yml` with `--no-text`: it does not republish the receipts' OCR text, because the
+source dataset copy does not state a licence. Run the project locally to see each receipt's text with the
+extracted values highlighted.
+
+## Quick start: run the trained model
+
+Requires an NVIDIA GPU with about 2 GB free, and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv sync                                              # Python 3.13 environment with all dependencies
-uv run python scripts/prepare_data.py                # download SROIE, build data/processed/*.jsonl
-uv run python scripts/train_qlora.py --model Qwen/Qwen3-1.7B --out models/qwen3-1.7b-qlora   # ~35 min on an RTX 3050
-uv run python scripts/evaluate.py --name qwen3-1.7b-qlora --hf Qwen/Qwen3-1.7B \
-    --adapter models/qwen3-1.7b-qlora --load-4bit --split val
-uv run python scripts/make_report.py                 # results/RESULTS.md + charts
-uv run python scripts/error_analysis.py --all
-uv run uvicorn llm_document_extraction.serve:app --port 8000   # POST /extract {"text": "..."}
-uv run pytest -q
+git clone https://github.com/saiiexd/llm-document-extraction && cd llm-document-extraction
+uv sync
+uv run hf download saiiexd/qwen3-1.7b-qlora-receipt-extraction --local-dir models/qwen3-1.7b-qlora
+uv run python scripts/build_demo_data.py --no-text      # web demo data from the committed results
+uv run uvicorn llm_document_extraction.serve:app --port 8000
 ```
 
-The trained adapter is on the Hugging Face Hub: https://huggingface.co/saiiexd/qwen3-1.7b-qlora-receipt-extraction
+Open http://localhost:8000/ for the web demo, or call the API directly:
 
+```bash
+curl -s localhost:8000/extract -H 'Content-Type: application/json' \
+     -d '{"text": "OJC MARKETING SDN BHD\nNO 2 & 4, JALAN BAYU 4,\nBANDAR SERI ALAM,\n81750 MASAI, JOHOR\nDATE : 15/01/2019\nTOTAL 193.00"}'
+```
 
-## Layout
+Interactive API docs: http://localhost:8000/docs.
+
+## Reproduce everything
+
+```bash
+uv run python scripts/prepare_data.py          # download SROIE (pinned revisions), build data/processed/*.jsonl
+scripts/run_baselines.sh                       # zero-shot baselines on validation (Ollama needed for the 4B model)
+uv run python scripts/train_qlora.py --out models/qwen3-1.7b-qlora    # ~35 min on an RTX 3050 6 GB
+scripts/run_val_finetuned.sh                   # fine-tuned model on validation
+scripts/run_test.sh models/qwen3-1.7b-qlora    # the single final run on the test set
+uv run python scripts/make_report.py           # results/RESULTS.md and charts
+uv run python scripts/error_analysis.py --all  # per-field error categories
+uv run python scripts/build_demo_data.py       # web demo data, including OCR text
+uv run pytest -q                               # tests (also run in CI on CPU)
+```
+
+## Project structure
 
 ```
-src/llm_document_extraction/  data loading, prompt, metrics, training data, inference, FastAPI app
-scripts/                      prepare data, train, evaluate, report, error analysis, push to Hub
-results/                      metrics, predictions, error analysis, charts, logs (committed)
-tests/                        pytest tests (run in CI on CPU)
-DECISIONS.md                  every choice, why, and what else was considered
+src/llm_document_extraction/
+  data.py            SROIE OCR-file parsing, record building, label-in-text check
+  prompts.py         the one instruction prompt used by every model
+  metrics.py         JSON parsing, normalisation, exact match, summary
+  training_data.py   prompt + answer tokenisation, loss mask on the answer only
+  inference.py       transformers (bf16 / 4-bit + LoRA) and Ollama extractors
+  serve.py           FastAPI app: /extract, /health, web demo
+  static/index.html  web demo (single page, no build step)
+scripts/             prepare data, train, evaluate, report, error analysis, demo data, Hub upload
+results/             metrics, predictions, error analysis, charts, training logs (committed)
+tests/               pytest suite, runs in CI without a GPU
+docs/                model card, demo screenshots
+DECISIONS.md         every design choice, why, and the alternatives considered
 ```
 
 ## Limitations
 
-- **Text only.** Bounding boxes and the image are not used, so layout cannot help.
-- **OCR and label noise.** About 14% of gold addresses do not appear verbatim in the OCR text; many
-  remaining errors involve such receipts, and exact match then penalises even a correct reading (see error analysis).
+- **Text only.** The model reads OCR text; it never sees the image or the layout. Photos need an OCR
+  step first, and accuracy on another OCR engine's output has not been measured.
+- **OCR and label noise.** About 14% of labelled addresses do not appear verbatim in the OCR text, so
+  exact match can mark a correct reading wrong.
 - **Narrow domain.** SROIE receipts, four fields, English. Not tested on invoices or other layouts.
 - **Small test set, single training seed.** Differences of a few percentage points may be noise.
 - **Not like-for-like precision.** The fine-tuned model runs on a 4-bit base (as trained); the
   transformers baselines ran in bf16. The effect of 4-bit loading alone was not measured.
-- **Latency** is reported only for runs at full GPU clock; the qwen3:4b run was measured while the
-  machine was swapping. Ollama (llama.cpp, 4-bit GGUF) and
-  transformers latencies come from different engines and are not directly comparable.
+- **Latency** is reported only for runs at full GPU memory clock. The Ollama 4B run used a different
+  engine and was measured while the machine was swapping, so it is not comparable.
 - Not intended for automated financial decisions without human review.
+
+## Data, model and license
+
+- Dataset: SROIE, ICDAR 2019 Robust Reading Challenge on Scanned Receipts OCR and Information
+  Extraction ([Huang et al., 2019](https://arxiv.org/abs/2103.10213)). Labels from
+  `jsdnrs/ICDAR2019-SROIE` (CC BY 4.0); OCR text from the original SROIE files
+  (`ryanznie/SROIE_2019_with_labels`). Both are pinned to exact revisions.
+- Base model: [Qwen/Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B). Model card:
+  [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
+- Code: [MIT](LICENSE).

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step 3: zero-shot baselines on the validation set, run one after another (they share one GPU).
+# Zero-shot baselines on the validation set, run one after another (they share one GPU).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 uv run python scripts/evaluate.py --name qwen3-0.6b-base --hf Qwen/Qwen3-0.6B

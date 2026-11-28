@@ -1,4 +1,4 @@
-"""Step 6: sort every wrong field into one error category, and try one post-processing fix.
+"""Sort every wrong field into one error category, and try one post-processing fix.
 
 Examples:
   .venv/bin/python scripts/error_analysis.py --name qwen3-1.7b-base --split val

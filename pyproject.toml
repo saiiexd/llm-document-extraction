@@ -1,6 +1,10 @@
 [project]
 name = "llm-document-extraction"
 version = "0.1.0"
+description = "Receipt field extraction (company, date, address, total) with Qwen3-1.7B fine-tuned via QLoRA on a 6 GB GPU"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sai Venkat" }]
 requires-python = ">=3.13"
 dependencies = [
     "accelerate>=1.16.0",

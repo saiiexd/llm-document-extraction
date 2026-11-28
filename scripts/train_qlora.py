@@ -1,4 +1,4 @@
-"""Step 4: QLoRA fine-tuning.
+"""QLoRA fine-tuning of Qwen3 on the SROIE training split.
 
 QLoRA = load the base model in 4-bit (frozen) + train small LoRA adapter matrices in bf16.
 Only the adapters (~1% of parameters) get gradients, which is why a 1.7B model trains on 6 GB.

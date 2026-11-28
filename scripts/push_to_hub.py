@@ -1,4 +1,4 @@
-"""Step 7: publish the LoRA adapter to the Hugging Face Hub.
+"""Publish the LoRA adapter to the Hugging Face Hub.
 
 Only the adapter is uploaded (tens of MB), not the 1.7B base model: anyone can load
 Qwen/Qwen3-1.7B from the Hub and put our adapter on top with PEFT.
@@ -6,7 +6,7 @@ Qwen/Qwen3-1.7B from the Hub and put our adapter on top with PEFT.
 Before uploading:
   1. Log in once:  uv run hf auth login   (needs a token with write access)
   2. Replace models/qwen3-1.7b-qlora/README.md (PEFT writes a blank template card when it saves the
-     adapter) with models/MODEL_CARD_TEMPLATE.md, filled in with real test results from results/.
+     adapter) with the filled model card: cp docs/MODEL_CARD.md models/qwen3-1.7b-qlora/README.md
      The script refuses to upload while template blanks remain.
 
 Run:
@@ -44,7 +44,7 @@ def main() -> None:
     if not card.exists():
         print("warning: no README.md model card; the Hub page will be empty")
     elif any(mark in card.read_text() for mark in ("[More Information Needed]", "{{")):
-        # PEFT's auto card is mostly "[More Information Needed]"; our MODEL_CARD_TEMPLATE.md uses {{...}}.
+        # PEFT's auto card is mostly "[More Information Needed]"; unfilled placeholders look like {{...}}.
         # Publishing either unfilled makes the project look unfinished.
         msg = f"{card} is still a template (blanks or {{{{PLACEHOLDERS}}}} left). Fill it in before uploading."
         if not args.dry_run:

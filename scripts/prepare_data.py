@@ -1,4 +1,4 @@
-"""Step 1: download SROIE and write train / val / test JSONL files.
+"""Download SROIE and write train / val / test JSONL files.
 
 Run:  uv run python scripts/prepare_data.py
 

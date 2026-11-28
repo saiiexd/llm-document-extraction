@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step 4 -> 5: score the fine-tuned adapters on the validation set to choose which one goes to test.
+# Score the fine-tuned adapters on the validation set to choose which one goes to test.
 # Base is loaded in 4-bit, exactly as during training (the adapter was learned on the NF4 base).
 set -euo pipefail
 cd "$(dirname "$0")/.."

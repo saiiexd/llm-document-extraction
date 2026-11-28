@@ -232,6 +232,7 @@
 <pre class="cmd mono">git clone https://github.com/saiiexd/llm-document-extraction
 cd llm-document-extraction &amp;&amp; uv sync
 uv run hf download saiiexd/qwen3-1.7b-qlora-receipt-extraction --local-dir models/qwen3-1.7b-qlora
+uv run python scripts/build_demo_data.py --no-text
 uv run uvicorn llm_document_extraction.serve:app --port 8000</pre>
       <p class="muted small">Then open http://localhost:8000/</p>
     </div>

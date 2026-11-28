@@ -9,7 +9,7 @@ Writes:
   results/predictions/<name>_<split>.jsonl   every raw output + its scores (for error analysis)
   results/metrics/<name>_<split>.json        summary numbers
 
-Use --split val while developing. --split test is for the final run only (Step 5).
+Use --split val while developing. --split test is for the single final run only.
 """
 
 import argparse

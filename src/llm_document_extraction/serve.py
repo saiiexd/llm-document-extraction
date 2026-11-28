@@ -1,4 +1,4 @@
-r"""Step 7: serve the extractor over HTTP with FastAPI.
+r"""Serve the extractor over HTTP with FastAPI.
 
 Run (from the repo root; the package is installed into .venv in editable mode by uv):
   uv run uvicorn llm_document_extraction.serve:app --port 8000

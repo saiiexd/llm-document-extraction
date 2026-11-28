@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Step 5: the one final run on the 347 test receipts. Systems run one after another (one GPU).
+# The one final run on the 347 test receipts. Systems run one after another (one GPU).
 # Usage: scripts/run_test.sh <adapter dir chosen on val>
 set -euo pipefail
 cd "$(dirname "$0")/.."
