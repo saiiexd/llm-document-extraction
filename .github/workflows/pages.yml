@@ -1,0 +1,56 @@
+# Publishes the web demo (Results + Explore tabs) to GitHub Pages.
+# The page reads demo_data.json, built here from the committed result files with --no-text:
+# no GPU, no dataset download, and the receipts' OCR text is not republished.
+# The build script only needs the Python standard library, so nothing is installed.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/llm_document_extraction/static/index.html"
+      - "results/**"
+      - "scripts/build_demo_data.py"
+      - "src/llm_document_extraction/data.py"
+      - "src/llm_document_extraction/metrics.py"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build the static site
+        env:
+          PYTHONPATH: src
+        run: |
+          mkdir -p _site
+          cp src/llm_document_extraction/static/index.html _site/
+          python scripts/build_demo_data.py --no-text --out _site/demo_data.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
