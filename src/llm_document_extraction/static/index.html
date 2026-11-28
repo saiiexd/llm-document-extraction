@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Field Extraction</title>
+<meta name="description" content="Qwen3-1.7B fine-tuned with QLoRA on a 6 GB laptop GPU to extract company, date, address and total from receipt OCR text.">
+<style>
+  /* Colours follow the dataviz reference palette; field highlight hues are validated for colour-blind separation. */
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f0efec; --border: #e2e1dc;
+    --text: #0b0b0b; --text-2: #52514e; --text-3: #8a8983;
+    --accent: #2a78d6; --base: #b4b3ad;
+    --good: #0b7d0b; --bad: #c03030;
+    --f-company: #2a78d6; --f-date: #eb6834; --f-address: #1baf7a; --f-total: #52514e;
+    --mark-alpha: 24%;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #121211; --surface: #1a1a19; --surface-2: #232322; --border: #2f2f2c;
+      --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86;
+      --accent: #3987e5; --base: #5c5b56;
+      --good: #0ca30c; --bad: #e66767;
+      --f-company: #3987e5; --f-date: #d95926; --f-address: #199e70; --f-total: #c3c2b7;
+      --mark-alpha: 34%;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121211; --surface: #1a1a19; --surface-2: #232322; --border: #2f2f2c;
+    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8f8e86;
+    --accent: #3987e5; --base: #5c5b56;
+    --good: #0ca30c; --bad: #e66767;
+    --f-company: #3987e5; --f-date: #d95926; --f-address: #199e70; --f-total: #c3c2b7;
+    --mark-alpha: 34%;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .muted { color: var(--text-2); }
+  .small { font-size: 13px; }
+  section[hidden] { display: none; }
+
+  /* Header */
+  header { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; flex-wrap: wrap; }
+  .top h1 { font-size: 1.05rem; margin: 0; }
+  .links { display: flex; gap: 14px; font-size: 14px; }
+  .links a { color: var(--text-2); text-decoration: none; }
+  .links a:hover { color: var(--text); text-decoration: underline; }
+  nav { display: flex; gap: 2px; margin-top: 10px; overflow-x: auto; }
+  nav a { padding: 9px 12px; text-decoration: none; color: var(--text-2); border-bottom: 2px solid transparent; white-space: nowrap; }
+  nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 500; }
+  .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); margin-left: 6px; vertical-align: 1px; }
+  .dot.on { background: var(--good); }
+
+  main.wrap { padding-top: 36px; padding-bottom: 56px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+  .stack > * + * { margin-top: 20px; }
+  h2 { font-size: 15px; margin: 0 0 16px; }
+
+  /* Results */
+  .headline { font-size: clamp(1.5rem, 3.6vw, 2.1rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 650; }
+  .lede { color: var(--text-2); max-width: 680px; margin: 0 0 28px; font-size: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .tile .label { font-size: 13px; color: var(--text-2); }
+  .tile .value { font-size: 1.75rem; font-weight: 650; letter-spacing: -0.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .tile .from { color: var(--text-3); font-weight: 500; font-size: 1.15rem; }
+
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--text-2); margin-bottom: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+  .chart { display: grid; grid-template-columns: 76px 1fr; gap: 16px 12px; }
+  .chart .lbl { font-size: 14px; padding-top: 1px; text-transform: capitalize; }
+  .pair { display: grid; gap: 4px; }
+  .bar-row { display: grid; grid-template-columns: 1fr 48px; align-items: center; gap: 10px; }
+  .bar { height: 10px; border-radius: 0 4px 4px 0; }
+  .bar-val { font-size: 12.5px; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; }
+  .bar-row.ft .bar-val { color: var(--text); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  thead th { font-size: 12.5px; font-weight: 500; color: var(--text-2); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.ft td { font-weight: 600; }
+  .sub { display: block; font-size: 12.5px; color: var(--text-3); font-weight: 400; }
+  .table-scroll { overflow-x: auto; }
+
+  details.notes summary { cursor: pointer; font-size: 14px; color: var(--text-2); }
+  details.notes ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 14px; }
+  details.notes li { margin: 6px 0; }
+
+  /* Explore */
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  select, button, textarea { font: inherit; color: var(--text); }
+  select, button { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--text-3); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding: 8px 18px; }
+  button:disabled { opacity: .55; cursor: wait; }
+  #receipt { flex: 1 1 220px; min-width: 0; }
+  .explore-grid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .ocr { margin: 0; white-space: pre-wrap; word-break: break-word; font-size: 12.5px; line-height: 1.55;
+         height: 520px; overflow: auto; background: var(--surface); border: 1px solid var(--border);
+         border-radius: 12px; padding: 14px 16px; }
+  .ocr-head { font-size: 13px; color: var(--text-2); margin: 0 0 8px; }
+  mark { color: inherit; border-radius: 3px; padding: 0 1px; }
+  mark.company { background: color-mix(in srgb, var(--f-company) var(--mark-alpha), transparent); }
+  mark.date    { background: color-mix(in srgb, var(--f-date) var(--mark-alpha), transparent); }
+  mark.address { background: color-mix(in srgb, var(--f-address) var(--mark-alpha), transparent); }
+  /* Only three hues stay distinguishable side by side, so total is a neutral underline. */
+  mark.total   { background: none; border-radius: 0; text-decoration: underline 2px var(--f-total); text-underline-offset: 3px; }
+  .fkey { display: inline-flex; align-items: center; gap: 7px; text-transform: capitalize; }
+  .fkey .sw.company { background: var(--f-company); } .fkey .sw.date { background: var(--f-date); }
+  .fkey .sw.address { background: var(--f-address); }
+  .fkey .sw.total { background: none; height: 2px; margin-top: 6px; background: var(--f-total); }
+  #compare td:not(:first-child) { min-width: 120px; }
+  .val { overflow-wrap: anywhere; }
+  .mark { font-weight: 700; margin-left: 6px; }
+  .mark.ok { color: var(--good); } .mark.no { color: var(--bad); }
+  .cat { display: block; margin-top: 3px; font-size: 12px; color: var(--text-3); cursor: help; }
+  .nf { font-size: 12.5px; color: var(--text-3); margin: 8px 0 0; }
+
+  /* Live */
+  .live-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  textarea { width: 100%; height: 340px; padding: 12px; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace;
+             background: var(--surface); border: 1px solid var(--border); border-radius: 12px; resize: vertical; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  #live-status { color: var(--text-2); font-size: 14px; }
+  #live-status.error { color: var(--bad); }
+  #live-ocr { height: auto; max-height: 360px; margin-top: 12px; }
+  pre.cmd { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 13px; }
+  details.raw summary { cursor: pointer; color: var(--text-2); font-size: 13px; margin-top: 10px; }
+
+  footer { padding: 0 0 32px; font-size: 13px; color: var(--text-3); }
+
+  @media (max-width: 760px) {
+    .explore-grid, .live-grid { grid-template-columns: minmax(0, 1fr); }
+    .ocr { height: 300px; }
+    textarea { height: 220px; }
+    .chart { grid-template-columns: 64px 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>Receipt field extraction · fine-tuned Qwen3-1.7B</h1>
+      <div class="links">
+        <a href="https://github.com/saiiexd/llm-document-extraction" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/saiiexd/qwen3-1.7b-qlora-receipt-extraction" target="_blank" rel="noopener">Hugging Face</a>
+      </div>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#results" data-view="results">Results</a>
+      <a href="#explore" data-view="explore">Explore receipts</a>
+      <a href="#live" data-view="live">Try it<span class="dot" id="live-dot" title="checking"></span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ RESULTS ============ -->
+  <section id="view-results">
+    <h2 class="headline" id="headline">Loading results…</h2>
+    <p class="lede" id="lede"></p>
+    <div class="stack">
+      <div class="tiles" id="tiles"></div>
+
+      <div class="card">
+        <h2>Exact match per field</h2>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--accent)"></span>Fine-tuned</span>
+          <span><span class="sw" style="background:var(--base)"></span>Base (same model, no fine-tuning)</span>
+        </div>
+        <div class="chart" id="chart"></div>
+      </div>
+
+      <div class="card">
+        <h2>Compared with other models</h2>
+        <div class="table-scroll"><table id="systems-table"></table></div>
+      </div>
+
+      <details class="notes">
+        <summary>Notes on these numbers</summary>
+        <ul>
+          <li>The fine-tuned model ran on a 4-bit base (as trained); the base models ran in bf16. The gain includes the effect of 4-bit loading, which was not measured separately.</li>
+          <li>About 14% of labelled addresses do not appear verbatim in the OCR text, so exact match can mark a correct reading wrong (see receipt <a href="#explore=X00016469670">X00016469670</a>).</li>
+          <li>347 test receipts and one training seed: differences of a few points may be noise. The test set was used once, at the end.</li>
+          <li>Latency is per receipt on an RTX 3050 Laptop GPU. The 4B model ran in Ollama (a different engine) while the machine was swapping, so its latency is not comparable.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORE ============ -->
+  <section id="view-explore" hidden>
+    <div class="controls">
+      <select id="filter" aria-label="Which receipts"></select>
+      <button id="prev" aria-label="Previous receipt">←</button>
+      <select id="receipt" aria-label="Receipt"></select>
+      <button id="next" aria-label="Next receipt">→</button>
+    </div>
+    <div class="explore-grid" id="explore-grid">
+      <div id="ocr-panel">
+        <p class="ocr-head">OCR text, highlighted where the fine-tuned answers appear</p>
+        <pre class="ocr mono" id="ocr"></pre>
+        <p class="nf" id="ocr-missing"></p>
+      </div>
+      <div>
+        <div class="card table-scroll" style="padding:8px 14px"><table id="compare"></table></div>
+        <p class="nf">✓ / ✗ = exact match with the label after normalising case, spaces and currency, as scored by the evaluation run.</p>
+        <p class="nf" id="no-text-note" hidden>The receipts’ OCR text is not republished on this public page (the source dataset does not state a licence). Run the project locally to see each receipt’s text with the answers highlighted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE ============ -->
+  <section id="view-live" hidden>
+    <div id="live-off" class="card" hidden>
+      <h2>Live extraction needs the model running on a GPU</h2>
+      <p class="muted">This hosted page shows saved results. To try your own receipt text, run it locally (NVIDIA GPU, about 2 GB free):</p>
+<pre class="cmd mono">git clone https://github.com/saiiexd/llm-document-extraction
+cd llm-document-extraction &amp;&amp; uv sync
+uv run hf download saiiexd/qwen3-1.7b-qlora-receipt-extraction --local-dir models/qwen3-1.7b-qlora
+uv run uvicorn llm_document_extraction.serve:app --port 8000</pre>
+      <p class="muted small">Then open http://localhost:8000/</p>
+    </div>
+    <div id="live-on" hidden>
+      <div class="live-grid">
+        <div>
+          <textarea id="text" class="mono" spellcheck="false" placeholder="Paste the OCR text of a receipt" aria-label="Receipt OCR text"></textarea>
+          <div class="row">
+            <button id="go" class="primary">Extract</button>
+            <button id="sample">Use a sample</button>
+            <span id="live-status" role="status"></span>
+          </div>
+        </div>
+        <div id="live-result" hidden>
+          <div class="card" style="padding:8px 14px"><table id="live-table"></table></div>
+          <p class="nf" id="live-meta"></p>
+          <pre class="ocr mono" id="live-ocr"></pre>
+          <details class="raw"><summary>Raw model output</summary><pre class="cmd mono" id="live-raw"></pre></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Data: SROIE receipts, ICDAR 2019 (<a href="https://arxiv.org/abs/2103.10213" target="_blank" rel="noopener">Huang et al.</a>).
+  Scores and ✓/✗ marks come from the project’s saved evaluation files; this page computes none.
+</footer>
+
+<script>
+"use strict";
+// Relative URLs on purpose: the page works from the FastAPI server (/) and from a static host under a sub-path.
+const FIELDS = ["company", "date", "address", "total"];
+const FT = "qwen3-1.7b-qlora", BASE = "qwen3-1.7b-base";
+const CATEGORY = {
+  gold_not_in_ocr: ["label not in OCR text", "The labelled value does not appear verbatim in the OCR text (OCR error or label noise). Checked first, so it can also absorb some real model errors."],
+  extra_text: ["extra text", "The answer contains the label plus extra words."],
+  punctuation_only: ["punctuation only", "Differs from the label only in punctuation."],
+  truncated: ["cut short", "The answer is only part of the label."],
+  partial_overlap: ["partial overlap", "Shares some text with the label but is neither longer nor shorter."],
+  wrong_amount_picked: ["wrong amount", "Picked a different number from the receipt (e.g. subtotal or cash paid)."],
+  wrong_date: ["wrong date", "Picked a different date."],
+  other: ["other", "Does not fit the categories above."],
+};
+// A validation receipt (not a test one), so live mode has a sample without data/ on disk.
+const SAMPLE = "3180404\nWESTERN EASTERN\nST TIONERY SDN. BHD\nCO REG NO : 210038-K\nGST ID : 000517095424\n42-46, JLN SULTAN AZLAN\nSHAH 51200 KUALA LUMPUR\nTEL : 03-4043 7678\nTAX INVOICE\nREG\n16-04-2018\n14:51\nC01\nKL 001\n037846\nCLR P.S A4/A3\nS\nRM5.00\n1 NO\nGST TA AMT\nRM4.72\nGST 6%\nRM0.28\nTOTAL\nRM5.00\nCASH\nRM5.00\nTAX INVOICE OF GST\nGOODS SOLD ARE NOT\nRETURNABLE";
+
+const $ = (id) => document.getElementById(id);
+// Strings always become text nodes (never innerHTML): receipt text and model output are untrusted.
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "style") node.style.cssText = v;
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) node.append(c instanceof Node ? c : String(c));
+  return node;
+}
+const pct = (x) => (x == null ? "n/a" : `${x.toFixed(1)}%`);
+let DATA = null;
+
+/* ---------- Tabs: #results, #explore, #explore=<id>, #live ---------- */
+function route() {
+  const [view, arg] = (location.hash.slice(1) || "results").split("=");
+  const name = ["results", "explore", "live"].includes(view) ? view : "results";
+  for (const v of ["results", "explore", "live"]) $(`view-${v}`).hidden = v !== name;
+  document.querySelectorAll("nav a").forEach((a) => {
+    if (a.dataset.view === name) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  if (name === "explore" && arg && DATA) explore.openId(decodeURIComponent(arg));
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- Highlight values inside OCR text ---------- */
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+// Every place `value` occurs in `text`, ignoring case and whitespace (labels join address lines with a
+// space; OCR text has line breaks). A number must not be part of a longer number, a word of a longer word.
+function findRanges(text, value) {
+  const chars = [...String(value).replace(/\s+/g, "")];
+  if (!chars.length) return [];
+  const first = chars[0], last = chars[chars.length - 1];
+  const left = /[0-9]/.test(first) ? "(?<![0-9.])" : /[A-Za-z]/.test(first) ? "(?<![A-Za-z0-9])" : "";
+  const right = /[0-9]/.test(last) ? "(?![0-9])" : /[A-Za-z]/.test(last) ? "(?![A-Za-z0-9])" : "";
+  let re;
+  try { re = new RegExp(left + chars.map(escapeRe).join("\\s*") + right, "gi"); } catch { return []; } // old browsers: no lookbehind
+  return [...text.matchAll(re)].filter((m) => m[0].length).map((m) => [m.index, m.index + m[0].length]);
+}
+function renderHighlighted(pre, text, values) {
+  const ranges = [], counts = {};
+  for (const f of FIELDS) {
+    const r = values && values[f] ? findRanges(text, values[f]) : [];
+    counts[f] = r.length;
+    r.forEach(([s, e]) => ranges.push({ s, e, f }));
+  }
+  ranges.sort((a, b) => a.s - b.s || b.e - a.e);
+  pre.replaceChildren();
+  let pos = 0;
+  for (const r of ranges) {
+    if (r.s < pos) continue; // overlapping match: keep the first
+    pre.append(text.slice(pos, r.s), el("mark", { class: r.f, title: r.f }, text.slice(r.s, r.e)));
+    pos = r.e;
+  }
+  pre.append(text.slice(pos));
+  return FIELDS.filter((f) => values && values[f] && !counts[f]); // values not found in the text
+}
+const fieldKey = (f) => el("span", { class: "fkey" }, el("span", { class: `sw ${f}` }), f);
+const tick = (ok) => el("span", { class: `mark ${ok ? "ok" : "no"}`, title: ok ? "right" : "wrong", "aria-label": ok ? "right" : "wrong" }, ok ? "✓" : "✗");
+
+/* ---------- Results ---------- */
+function renderResults() {
+  const by = Object.fromEntries(DATA.systems.map((s) => [s.key, s]));
+  const ft = by[FT].metrics, base = by[BASE].metrics;
+
+  $("headline").textContent = `Fine-tuning lifts field accuracy from ${pct(base.field_accuracy_pct)} to ${pct(ft.field_accuracy_pct)}`;
+  $("lede").textContent = `A 1.7B open model, fine-tuned with QLoRA for ${DATA.training.train_minutes} minutes on a 6 GB laptop GPU, `
+    + `reads the OCR text of a receipt and returns company, date, address and total as JSON. Scored on ${ft.n} held-out receipts.`;
+
+  const tile = (label, from, to) => el("div", { class: "card tile" }, el("div", { class: "label" }, label),
+    el("div", { class: "value" }, from ? el("span", { class: "from" }, `${from} → `) : null, to));
+  $("tiles").replaceChildren(
+    tile("Field accuracy", pct(base.field_accuracy_pct), pct(ft.field_accuracy_pct)),
+    tile("Receipts fully correct", pct(base.all_fields_exact_pct), pct(ft.all_fields_exact_pct)),
+    tile("Training time, 6 GB GPU", null, `${DATA.training.train_minutes} min`));
+
+  $("chart").replaceChildren(...FIELDS.flatMap((f) => [
+    el("div", { class: "lbl" }, f),
+    el("div", { class: "pair" }, [[FT, "var(--accent)", "ft"], [BASE, "var(--base)", ""]].map(([k, color, cls]) => {
+      const v = by[k].metrics[`${f}_exact_pct`];
+      return el("div", { class: `bar-row ${cls}`, title: `${by[k].label} · ${f}: ${pct(v)}` },
+        el("div", {}, el("div", { class: "bar", style: `width:${v}%;background:${color}` })),
+        el("span", { class: "bar-val" }, pct(v)));
+    })),
+  ]));
+
+  const sub = (s) => s.engine.startsWith("Ollama") ? "Ollama · 4-bit, no fine-tuning" : s.role === "finetuned" ? "4-bit base + LoRA adapter" : "bf16, no fine-tuning";
+  $("systems-table").replaceChildren(
+    el("thead", {}, el("tr", {}, el("th", {}, "Model"), el("th", { class: "num" }, "Field accuracy"),
+      el("th", { class: "num" }, "Fully correct"), el("th", { class: "num" }, "Latency"))),
+    el("tbody", {}, DATA.systems.map((s) => el("tr", { class: s.role === "finetuned" ? "ft" : null },
+      el("td", {}, s.label.replace(/ \(.*\)$/, ""), el("span", { class: "sub" }, sub(s))),
+      el("td", { class: "num" }, pct(s.metrics.field_accuracy_pct)),
+      el("td", { class: "num" }, pct(s.metrics.all_fields_exact_pct)),
+      el("td", { class: "num" }, s.metrics.latency_s_median == null ? "n/a" : `${s.metrics.latency_s_median.toFixed(1)} s${s.engine.startsWith("Ollama") ? "*" : ""}`)))));
+}
+
+/* ---------- Explore ---------- */
+const explore = (() => {
+  const allRight = (r, k) => FIELDS.every((f) => r.preds[k].exact[f]);
+  const nRight = (r, k) => FIELDS.filter((f) => r.preds[k].exact[f]).length;
+  const FILTERS = [
+    ["all", "All test receipts", () => true],
+    ["fixed", "Fixed by fine-tuning", (r) => !allRight(r, BASE) && allRight(r, FT)],
+    ["still", "Still wrong after fine-tuning", (r) => !allRight(r, FT)],
+  ];
+  let list = [], pos = 0;
+
+  function init() {
+    $("filter").replaceChildren(...FILTERS.map(([key, label, fn]) => el("option", { value: key }, `${label} (${DATA.receipts.filter(fn).length})`)));
+    $("filter").onchange = () => { applyFilter(); show(0); };
+    $("receipt").onchange = () => show(Number($("receipt").value));
+    $("prev").onclick = () => show((pos - 1 + list.length) % list.length);
+    $("next").onclick = () => show((pos + 1) % list.length);
+    applyFilter();
+    show(0, false);
+  }
+  function applyFilter() {
+    list = DATA.receipts.filter(FILTERS.find(([k]) => k === $("filter").value)[2]);
+    $("receipt").replaceChildren(...list.map((r, i) => el("option", { value: i }, `${r.id} — base ${nRight(r, BASE)}/4, fine-tuned ${nRight(r, FT)}/4`)));
+  }
+  function openId(id) {
+    if (list[pos] && list[pos].id === id) return;
+    let i = list.findIndex((r) => r.id === id);
+    if (i < 0) { $("filter").value = "all"; applyFilter(); i = list.findIndex((r) => r.id === id); }
+    if (i >= 0) show(i, false);
+  }
+  function show(i, updateHash = true) {
+    if (!list.length) return;
+    pos = i; const r = list[pos];
+    $("receipt").value = String(pos);
+    if (updateHash) history.replaceState(null, "", `#explore=${encodeURIComponent(r.id)}`);
+    const cell = (k, f) => {
+      const p = r.preds[k], cat = p.errors[f], c = CATEGORY[cat];
+      return el("td", {}, el("span", { class: "val" }, p.fields ? p.fields[f] : "(no valid JSON)"), tick(p.exact[f]),
+        k === FT && cat ? el("span", { class: "cat", title: c ? c[1] : "" }, c ? c[0] : cat) : null);
+    };
+    $("compare").replaceChildren(
+      el("thead", {}, el("tr", {}, el("th", {}, "Field"), el("th", {}, "Label"), el("th", {}, "Base"), el("th", {}, "Fine-tuned"))),
+      el("tbody", {}, FIELDS.map((f) => el("tr", {}, el("td", {}, fieldKey(f)), el("td", {}, el("span", { class: "val" }, r.gold[f])), cell(BASE, f), cell(FT, f)))));
+    // Public build (scripts/build_demo_data.py --no-text) has no OCR text: hide the panel, keep the table.
+    const hasText = typeof r.text === "string";
+    $("ocr-panel").hidden = !hasText;
+    $("no-text-note").hidden = hasText;
+    $("explore-grid").style.gridTemplateColumns = hasText ? "" : "minmax(0, 1fr)";
+    if (hasText) {
+      const missing = renderHighlighted($("ocr"), r.text, r.preds[FT].fields);
+      $("ocr").scrollTop = 0;
+      $("ocr-missing").textContent = missing.length ? `Not found in the text: ${missing.join(", ")}.` : "";
+    }
+  }
+  return { init, openId };
+})();
+
+/* ---------- Live ---------- */
+async function probeLive() {
+  try {
+    const resp = await fetch("health", { cache: "no-store" });
+    const h = resp.ok ? await resp.json() : null;
+    if (!h || h.status !== "ok") throw new Error("offline");
+    $("live-dot").classList.add("on"); $("live-dot").title = `model running: ${h.model}`;
+    $("live-on").hidden = false;
+  } catch {
+    $("live-dot").title = "model not running here";
+    $("live-off").hidden = false;
+  }
+}
+function setLiveStatus(msg, isError = false) { $("live-status").textContent = msg; $("live-status").className = isError ? "error" : ""; }
+$("sample").onclick = () => { $("text").value = SAMPLE; };
+$("go").onclick = async () => {
+  const text = $("text").value;
+  if (!text.trim()) { setLiveStatus("Paste some receipt text first.", true); return; }
+  $("go").disabled = true;
+  const start = Date.now();
+  const update = () => setLiveStatus(`Running… ${Math.round((Date.now() - start) / 1000)} s`);
+  update(); const timer = setInterval(update, 500);
+  try {
+    const resp = await fetch("extract", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }) });
+    const body = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      const d = Array.isArray(body.detail) ? body.detail.map((x) => x.msg).join("; ") : (body.detail || resp.statusText);
+      setLiveStatus(`Rejected (${resp.status}): ${d}`, true);
+      return;
+    }
+    $("live-table").replaceChildren(el("tbody", {}, body.fields
+      ? FIELDS.map((f) => el("tr", {}, el("td", {}, fieldKey(f)), el("td", {}, el("span", { class: "val" }, body.fields[f]))))
+      : [el("tr", {}, el("td", {}, "The model did not return valid JSON. See the raw output below."))]));
+    const missing = renderHighlighted($("live-ocr"), text, body.fields);
+    const ft = DATA && DATA.systems.find((s) => s.key === FT);
+    $("live-meta").textContent = `${body.latency_s} s` + (ft ? ` (measured median ${ft.metrics.latency_s_median.toFixed(1)} s at full GPU clock)` : "")
+      + (missing.length ? ` · not found in the text: ${missing.join(", ")}` : "");
+    $("live-raw").textContent = body.raw;
+    $("live-result").hidden = false;
+    setLiveStatus(body.fields ? "" : "No valid JSON.", !body.fields);
+  } catch (err) {
+    setLiveStatus(`Could not reach the model server: ${err.message}`, true);
+  } finally {
+    clearInterval(timer);
+    $("go").disabled = false;
+  }
+};
+
+/* ---------- Start ---------- */
+route();
+probeLive();
+fetch("demo_data.json")
+  .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+  .then((d) => { DATA = d; renderResults(); explore.init(); route(); })
+  .catch((err) => { $("headline").textContent = `Could not load demo_data.json (${err.message}). Run scripts/build_demo_data.py.`; });
+</script>
+</body>
+</html>

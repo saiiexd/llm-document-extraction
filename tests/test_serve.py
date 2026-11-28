@@ -27,6 +27,24 @@ def test_health():
     assert client().get("/health").json() == {"status": "ok", "model": "stub"}
 
 
+def test_index_page_is_served():
+    resp = client().get("/")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"].startswith("text/html")
+    # Relative URLs, so the same page also works from a static host under a sub-path.
+    assert 'fetch("extract"' in resp.text and 'fetch("demo_data.json")' in resp.text
+
+
+def test_demo_data_served_or_clear_404(monkeypatch, tmp_path):
+    monkeypatch.setattr(serve, "DEMO_DATA", tmp_path / "missing.json")
+    assert client().get("/demo_data.json").status_code == 404
+    path = tmp_path / "demo_data.json"
+    path.write_text('{"receipts": []}')
+    monkeypatch.setattr(serve, "DEMO_DATA", path)
+    resp = client().get("/demo_data.json")
+    assert resp.status_code == 200 and resp.json() == {"receipts": []}
+
+
 def test_lifespan_keeps_injected_extractor():
     # `with` runs startup; it must use the stub, not load the real model.
     with client() as c:

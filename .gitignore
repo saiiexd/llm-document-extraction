@@ -7,4 +7,5 @@ data/raw/*
 data/processed/*
 models/*
 !**/.gitkeep
-!models/MODEL_CARD_TEMPLATE.md
+# built by scripts/build_demo_data.py; the full version contains dataset OCR text
+src/llm_document_extraction/static/demo_data.json

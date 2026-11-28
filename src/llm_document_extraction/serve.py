@@ -26,12 +26,16 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Callable
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, StringConstraints
 
 from llm_document_extraction.metrics import parse_output
 
 ROOT = Path(__file__).resolve().parents[2]
+STATIC = Path(__file__).resolve().parent / "static"
+INDEX_HTML = STATIC / "index.html"       # the browser page served at /
+DEMO_DATA = STATIC / "demo_data.json"    # saved test results the page shows; built by scripts/build_demo_data.py
 MAX_CHARS = 20_000  # over 10x our longest receipt (check: max len of data/processed/*.jsonl text); blocks abuse, not real receipts
 
 Extractor = Callable[[str], str]  # receipt text in, raw model output out (HFExtractor fits this)
@@ -90,6 +94,18 @@ def create_app(extractor: Extractor | None = None, model_name: str = "stub") -> 
         yield
 
     app = FastAPI(title="Receipt field extraction", lifespan=lifespan)
+
+    @app.get("/", include_in_schema=False)
+    def index() -> FileResponse:
+        # One static page; its JavaScript calls POST /extract on this same server (so no CORS setup).
+        return FileResponse(INDEX_HTML, media_type="text/html")
+
+    @app.get("/demo_data.json", include_in_schema=False)
+    def demo_data() -> FileResponse:
+        # Read at request time (not import time) so tests can point DEMO_DATA at a small fixture.
+        if not DEMO_DATA.exists():
+            raise HTTPException(404, "demo_data.json not built: run scripts/build_demo_data.py")
+        return FileResponse(DEMO_DATA, media_type="application/json")
 
     @app.get("/health")
     def health() -> dict:
